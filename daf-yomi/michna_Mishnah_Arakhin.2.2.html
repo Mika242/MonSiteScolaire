@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 2 · Daf 8b</h1>
     <p>Chapitre 2, Michna 2</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.2.2.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.8.html">Guemara du daf 8 →</a></div>
   </div>
 </header>
 
@@ -141,45 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֵין פּוֹחֲתִין מֵאַרְבָּעָה חֲדָשִׁים הַמְעֻבָּרִים בְּשָׁנָה, וְלֹא נִרְאֶה יָתֵר עַל שְׁמֹנָה. שְׁתֵּי הַלֶּחֶם נֶאֱכָלוֹת אֵין פָּחוּת מִשְּׁנַיִם וְלֹא יָתֵר עַל שְׁלשָׁה. לֶחֶם הַפָּנִים נֶאֱכָל אֵין פָּחוּת מִתִּשְׁעָה וְלֹא יָתֵר עַל אַחַד עָשָׂר. קָטָן נִמּוֹל אֵין פָּחוּת מִשְּׁמֹנָה וְלֹא יָתֵר עַל שְׁנֵים עָשָׂר: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (2:2, 8b).</b> On ne rend pas moins de quatre mois pleins dans l'année (embolismique), et on n'a pas jugé bon d'en faire plus de huit. Les deux pains de Chavouot se mangent au plus tôt le deuxième jour et au plus tard le troisième. Le pain de proposition se mange au plus tôt le neuvième jour et au plus tard le onzième. Le petit garçon est circoncis au plus tôt le huitième jour et au plus tard le douzième.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>No fewer than four full</b> thirty-day <b>months</b> may be established <b>during</b> the course of <b>a year, and it did not seem</b> appropriate to establish <b>more than eight. The two loaves</b> that are brought to the Temple on <i>Shavuot</i> <b>are eaten</b> by the priests <b>not before the second and not after the third</b> day from when they were baked. <b>The shewbread is eaten not before the ninth</b> day from when it was baked, which is the situation in a regular week when the bread is baked on Friday and eaten on the following Shabbat; <b>and not after the eleventh</b> day, when the two Festival days of Rosh HaShana occur on Thursday and Friday, as the shewbread is baked on Wednesday and not eaten until the following Shabbat. <b>A minor boy is not circumcised before the eighth</b> day after his birth <b>and not after the twelfth</b> day. Normally a newborn is circumcised on his eighth day. If he was born during twilight, which an uncertain period of day or night, he is circumcised on what would be the eighth day of his birth if he is was born at night, which is the ninth day if he was born during the day. If he was born during twilight on Shabbat eve, the circumcision cannot be performed on Friday, as he might have been born on Shabbat and therefore Friday is only the seventh day. And the circumcision cannot be on Shabbat, as perhaps he was born on Friday and only circumcision performed on the eighth day overrides Shabbat. Therefore, it is postponed until after Shabbat. If two days of Rosh HaShana occur on Sunday and Monday, the circumcision is postponed until Tuesday, the twelfth day after birth.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֵין פּוֹחֲתִין מֵאַרְבָּעָה חֲדָשִׁים הַמְעֻבָּרִים בְּשָׁנָה, וְלֹא נִרְאֶה יָתֵר עַל שְׁמֹנָה. שְׁתֵּי הַלֶּחֶם נֶאֱכָלוֹת אֵין פָּחוּת מִשְּׁנַיִם וְלֹא יָתֵר עַל שְׁלשָׁה. לֶחֶם הַפָּנִים נֶאֱכָל אֵין פָּחוּת מִתִּשְׁעָה וְלֹא יָתֵר עַל אַחַד עָשָׂר. קָטָן נִמּוֹל אֵין פָּחוּת מִשְּׁמֹנָה וְלֹא יָתֵר עַל שְׁנֵים עָשָׂר: 
+</p></div><div class="heb-s"><p>אין פוחתין מארבעה חדשים המעברים בשנה, ולא נראה יתר על שמנה. שתי הלחם נאכלות אין פחות משנים ולא יתר על שלשה. לחם הפנים נאכל אין פחות מתשעה ולא יתר על אחד עשר. קטן נמול אין פחות משמנה ולא יתר על שנים עשר: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (2:2, 8b).</b> On ne fait pas moins de quatre mois pleins dans l'année, et il n'a pas semblé (bon) d'en faire plus de huit. Les deux pains (de Chavouot) ne sont pas mangés avant le deuxième (jour après leur cuisson), ni après le troisième. Le pain de proposition n'est pas mangé avant le neuvième (jour), ni après le onzième. Le petit enfant n'est pas circoncis avant le huitième (jour), ni après le douzième.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna poursuit la série des « minimum et maximum » ouverte en 2:1. Elle traite de <b>quatre cas du calendrier et du Temple</b> : le nombre de mois pleins (de trente jours) dans l'année, le délai de consommation des deux pains de Chavouot, celui du pain de proposition, et la date de la circoncision. Chaque fois, le minimum correspond au cours normal des choses, le maximum au cas où l'enchaînement des fêtes décale la date.</p>
-<table style="width:100%; border-collapse:collapse; margin:12px 0;"><tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Sujet</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Mois pleins dans une année</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Quatre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Huit</td></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Deux pains de Chavouot</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">3e jour</td></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Pain de proposition</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">9e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">11e jour</td></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Circoncision</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">8e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">12e jour</td></tr></table></div>
+  <div class="explication-bloc"><p>La michna poursuit la série des minimums et des maximums. Le <b>calendrier</b> : les mois sont de 29 ou de 30 jours (« pleins »), et l'on en fait au moins quatre et au plus huit pleins dans l'année, pour que l'année lunaire reste en accord avec le cycle de la lune (la Guemara, 8b-9a, explique pourquoi pas neuf). Les <b>deux pains</b> de Chavouot, qui ne peuvent être cuits ni le Chabbat ni à Yom Tov, sont cuits la veille et mangés le lendemain (deuxième jour), ou le surlendemain si Chavouot suit un Chabbat (troisième jour).</p><p>Le <b>pain de proposition</b> est cuit le vendredi et mangé le Chabbat suivant (neuvième jour) ; si deux jours de Roch haChana précèdent le Chabbat, on le cuit le mercredi et il est mangé le onzième jour. La <b>circoncision</b> a lieu le huitième jour ; un enfant né au crépuscule du vendredi est circoncis le dimanche (dixième jour), et si deux jours de fête suivent, le mardi (douzième jour).</p>
+<table style="width:100%; border-collapse:collapse; margin:12px 0;">
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Domaine</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas du maximum</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Mois pleins dans l'année</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Quatre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Huit</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Au-delà, la nouvelle lune serait trop en avance</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Deux pains de Chavouot</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">3e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Chavouot un dimanche : cuits le vendredi</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Pain de proposition</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">9e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">11e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Roch haChana jeudi et vendredi : cuit le mercredi</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Circoncision</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">8e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">12e jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Né au crépuscule du vendredi, puis deux jours de fête</td></tr>
+</table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p><b>Le pain de proposition</b> est cuit le vendredi et mangé le chabbat suivant : c'est le neuvième jour depuis sa cuisson. Si les deux jours de Roch Hachana tombent jeudi et vendredi, il est cuit le mercredi et mangé au chabbat suivant, soit le onzième jour. <b>La circoncision</b> a lieu normalement le huitième jour ; pour un enfant né au crépuscule du vendredi, on ne peut ni la faire le vendredi (peut-être est-il né le chabbat, et ce serait le septième jour) ni le chabbat (peut-être est-il né vendredi, et seule la circoncision du huitième jour repousse le chabbat) : on la reporte après le chabbat. Si les deux jours de Roch Hachana tombent dimanche et lundi, elle est reportée au mardi, soit le douzième jour.</p></div>
+  <div class="explication-bloc"><p>Rachi détaille chaque calcul : la cuisson ne repousse ni le Chabbat ni Yom Tov, d'où le report de la cuisson ; un enfant né au crépuscule est dans le doute entre deux jours, et seule une circoncision certaine du huitième jour repousse le Chabbat. Il explique aussi le calcul astronomique qui empêche de faire neuf mois pleins (la nouvelle lune de Tichri serait devancée de trois jours).</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La circoncision d'un petit garçon est la mitsva de « huit jours » : elle se fait de jour, au huitième jour, y compris le chabbat, mais elle est reportée s'il y a un doute sur la date de naissance (crépuscule du vendredi, ou deux jours de fête consécutifs). Les règles de calendrier de la michna sont pratiquées aujourd'hui sous une autre forme, puisque le calendrier est fixé par calcul. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>La circoncision est fixée au huitième jour, et ne repousse le Chabbat ou Yom Tov que lorsqu'elle tombe avec certitude à son jour ; un enfant né au crépuscule du vendredi est circoncis le dimanche (voir <a href="../choulhan-aroukh/oh_331.html">Orah 'Haïm 331</a>). Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
