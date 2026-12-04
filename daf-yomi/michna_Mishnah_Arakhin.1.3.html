@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 3 · Daf 6b</h1>
     <p>Chapitre 1, Michna 3</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.1.3.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.6.html">Guemara du daf 6 →</a></div>
   </div>
 </header>
 
@@ -141,49 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>הַגּוֹסֵס, וְהַיּוֹצֵא לֵהָרֵג, לֹא נִדָּר וְלֹא נֶעֱרָךְ. רַבִּי חֲנִינָא בֶּן עֲקַבְיָא אוֹמֵר, נֶעֱרָךְ, מִפְּנֵי שֶׁדָּמָיו קְצוּבִין, אֲבָל אֵינוֹ נִדָּר, מִפְּנֵי שֶׁאֵין דָּמָיו קְצוּבִין. רַבִּי יוֹסֵי אוֹמֵר, נוֹדֵר וּמַעֲרִיךְ וּמַקְדִּישׁ. וְאִם הִזִּיק, חַיָּב בַּתַּשְׁלוּמִין: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (1:3, 6b).</b> Celui qui est moribond (<i>goses</i>) et celui qu'on mène à l'exécution après condamnation du tribunal ne font pas l'objet d'un vœu de valeur et ne sont pas évalués. Rabbi Hanina ben Akavya dit : il n'est pas l'objet d'un vœu de valeur, car il n'a pas de valeur marchande, mais il est évalué, car sa valeur est fixée par la Torah selon l'âge et le sexe. Rabbi Yosseï dit : il fait un vœu de valeur pour autrui, évalue, consacre ses biens ; et s'il cause un dommage, il paie.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>One who is moribund and one who is taken to be executed</b> after being sentenced by the court <b>is neither</b> the object of <b>a vow nor valuated. Rabbi Ḥanina ben Akavya says:</b> He is not the object of a vow, because he has no market value; but <b>he is valuated, due to</b> the fact <b>that one’s value is fixed</b> by the Torah based on age and sex. <b>Rabbi Yosei says:</b> One with that status <b>vows</b> to donate the assessment of another person to the Temple treasury, <b>and takes</b> vows of <b>valuation, and consecrates</b> his property; <b>and if he damages</b> the property of others, he is <b>liable</b> to pay compensation.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>הַגּוֹסֵס, וְהַיּוֹצֵא לֵהָרֵג, לֹא נִדָּר וְלֹא נֶעֱרָךְ. רַבִּי חֲנִינָא בֶּן עֲקַבְיָא אוֹמֵר, נֶעֱרָךְ, מִפְּנֵי שֶׁדָּמָיו קְצוּבִין, אֲבָל אֵינוֹ נִדָּר, מִפְּנֵי שֶׁאֵין דָּמָיו קְצוּבִין. רַבִּי יוֹסֵי אוֹמֵר, נוֹדֵר וּמַעֲרִיךְ וּמַקְדִּישׁ. וְאִם הִזִּיק, חַיָּב בַּתַּשְׁלוּמִין: 
+</p></div><div class="heb-s"><p>הגוסס, והיוצא להרג, לא נדר ולא נערך. רבי חנינא בן עקביא אומר, נערך, מפני שדמיו קצובין, אבל אינו נדר, מפני שאין דמיו קצובין. רבי יוסי אומר, נודר ומעריך ומקדיש. ואם הזיק, חיב בתשלומין: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (1:3, 6b).</b> Le moribond (gossess) et celui qu'on emmène pour être exécuté ne peuvent être ni l'objet d'un vœu de valeur ni évalués. Rabbi 'Hanina ben Akavya dit : il est évalué, parce que sa valeur (d'évaluation) est fixée, mais il n'est pas l'objet d'un vœu de valeur, parce que sa valeur (marchande) n'est pas fixée. Rabbi Yossé dit : il fait un vœu de valeur, il évalue et il consacre ; et s'il cause un dommage, il est tenu de payer.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna traite de deux personnes <b>proches de la mort</b> : le mourant et le condamné à mort par le tribunal. Le premier avis (anonyme) les exclut de l'évaluation et du vœu de valeur ; Rabbi Hanina ben Akavya distingue les deux (valeur marchande ou non) ; Rabbi Yosseï ajoute que leur statut juridique reste entier pour leurs propres actes.</p>
+  <div class="explication-bloc"><p>La michna traite de deux personnes dont la vie touche à sa fin : le <b>gossess</b> (moribond) et le condamné qu'on mène à l'exécution. Deux sortes d'engagements envers le Temple sont en jeu : le <b>vœu de valeur</b> (« la valeur d'Untel sur moi »), qui se paie au prix qu'atteindrait la personne vendue comme esclave, et l'<b>évaluation</b> (« l'évaluation d'Untel sur moi »), dont le montant est fixé par la Torah selon l'âge et le sexe (Lévitique 27).</p><p>Pour le premier tanna, ni l'un ni l'autre ne peut être évalué ni faire l'objet d'un vœu de valeur. Rabbi 'Hanina ben Akavya distingue pour le condamné : le vœu de valeur est impossible, puisque personne ne l'achèterait (il n'a pas de prix), mais l'évaluation est possible, puisque son montant est fixé d'avance par la Torah. Rabbi Yossé parle de ce que ces personnes peuvent faire elles-mêmes : elles peuvent faire des vœux et des consécrations, et payer les dommages qu'elles causent ; la Guemara (6b) montre que le seul point débattu est le paiement des dommages, qui dépend du recouvrement sur les héritiers.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Avis</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Objet d'un vœu de valeur</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Évalué</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">1er avis (Sages)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Hanina ben Akavya</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non (pas de valeur marchande)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Oui (valeur fixée par la Torah)</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Avis</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Vœu de valeur sur lui</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation de lui</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Ses propres vœux, dommages</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Premier tanna</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Vœux valables ; dommages : non payés (selon la Guemara)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi 'Hanina ben Akavya</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non (pas de prix)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Oui pour le condamné (montant fixé)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">—</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Yossé</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">—</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">—</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Vœux valables ; dommages payés</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p><b>Commentaire de la Guemara (6b).</b> Le mourant n'est pas évalué car il ne peut être placé debout devant le <i>cohen</i> (Lévitique 27:8). Le condamné est exclu par « tout <i>herem</i>… ne sera pas racheté » (27:29), pour tous les interdits punis de mort par le tribunal, mais seulement après le jugement (Rabbi Hanina ben Akavya utilise ce verset autrement). Sur le désaccord avec Rabbi Yosseï : tous reconnaissent qu'il peut faire des vœux ; ils discutent s'il paie les dommages qu'il cause, selon Rav Yosef (dette orale réclamée aux héritiers) ou Rava (dette écrite dans la Torah).</p></div>
+  <div class="explication-bloc"><p>Rachi précise que Rabbi 'Hanina ben Akavya ne discute que du condamné : pour le moribond, il admet qu'il n'est pas évalué, car le verset exige qu'on « le place debout devant le prêtre », ce qui est impossible pour un mourant. La Guemara tire du verset « tout ce qui est voué à l'anathème ne sera pas racheté » que le condamné n'a pas d'évaluation.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Les dons au Temple et à la tsedaka ne se règlent pas ici de façon pratique ; pour les objets donnés à une synagogue, aux pauvres ou à une œuvre, ou pour toute situation concrète, consulter un rabbin compétent.</p>
+    <p>Les évaluations n'ont pas cours aujourd'hui, en l'absence de Temple. La discussion sur le paiement des dommages par les héritiers rejoint les lois du recouvrement d'une dette verbale (voir <a href="../choulhan-aroukh/hm_107.html">'Hochen Michpat 107</a>). Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
