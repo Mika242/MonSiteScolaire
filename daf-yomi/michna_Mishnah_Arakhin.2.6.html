@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 6 · Daf 13b</h1>
     <p>Chapitre 2, Michna 6</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.2.6.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.13.html">Guemara du daf 13 →</a></div>
   </div>
 </header>
 
@@ -141,44 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֵין פּוֹחֲתִין מִשְּׁנֵים עָשָׂר לְוִיִּם עוֹמְדִים עַל הַדּוּכָן, וּמוֹסִיפִין עַד לְעוֹלָם. אֵין קָטָן נִכְנָס לָעֲזָרָה לַעֲבוֹדָה אֶלָּא בְשָׁעָה שֶׁהַלְוִיִּם עוֹמְדִים בַּשִּׁיר. וְלֹא הָיוּ אוֹמְרִים בְּנֵבֶל וְכִנּוֹר אֶלָּא בַפֶּה, כְּדֵי לִתֵּן תְּבַל בַּנְּעִימָה. רַבִּי אֱלִיעֶזֶר בֶּן יַעֲקֹב אוֹמֵר, אֵין עוֹלִין לַמִּנְיָן, וְאֵין עוֹמְדִים עַל הַדּוּכָן, אֶלָּא בָאָרֶץ הָיוּ עוֹמְדִין, וְרָאשֵׁיהֶן מִבֵּין רַגְלֵי הַלְוִיִּם, וְצוֹעֲרֵי הַלְוִיִּם הָיוּ נִקְרָאִין: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (2:6, 13b).</b> On ne compte pas moins de douze Lévites debout sur l'estrade, et on peut en ajouter sans limite. Un petit Lévite n'entre dans la cour pour le service qu'au moment où les Lévites chantent. Les enfants ne chantaient pas avec la lyre ni la harpe, mais avec la bouche, pour donner de la saveur au chant. Rabbi Eliézer ben Yaakov dit : on ne les compte pas dans le nombre ; ils ne montent pas sur l'estrade, mais se tiennent à terre, la tête entre les jambes des Lévites ; on les appelle les <i>tsoarei</i> des Lévites.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>In the Temple, there are <b>no fewer than twelve Levites standing on the platform</b> adjacent to the altar and singing, <b>and one may add</b> Levites on the platform <b>up to an infinite</b> number. <b>A minor</b> Levite may <b>enter the Temple courtyard for service only at a time when the Levites are engaging in song,</b> so that he may accompany them. <b>And</b> minors <b>would not engage in</b> playing <b>a lyre and in</b> playing <b>a harp; rather,</b> they would engage <b>in</b> singing with <b>the mouth, in order to provide flavor to the music</b> with their pure, high voices. <b>Rabbi Eliezer ben Ya’akov says:</b> Minors <b>are not tallied in the</b> minimum <b>total</b> of twelve Levites, <b>and they do not ascend to the platform; rather, they would stand on the ground and their heads</b> would reach to <b>between the legs of the Levites, and they were called cadets [<i>tzoarei</i>] of the Levites.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֵין פּוֹחֲתִין מִשְּׁנֵים עָשָׂר לְוִיִּם עוֹמְדִים עַל הַדּוּכָן, וּמוֹסִיפִין עַד לְעוֹלָם. אֵין קָטָן נִכְנָס לָעֲזָרָה לַעֲבוֹדָה אֶלָּא בְשָׁעָה שֶׁהַלְוִיִּם עוֹמְדִים בַּשִּׁיר. וְלֹא הָיוּ אוֹמְרִים בְּנֵבֶל וְכִנּוֹר אֶלָּא בַפֶּה, כְּדֵי לִתֵּן תְּבַל בַּנְּעִימָה. רַבִּי אֱלִיעֶזֶר בֶּן יַעֲקֹב אוֹמֵר, אֵין עוֹלִין לַמִּנְיָן, וְאֵין עוֹמְדִים עַל הַדּוּכָן, אֶלָּא בָאָרֶץ הָיוּ עוֹמְדִין, וְרָאשֵׁיהֶן מִבֵּין רַגְלֵי הַלְוִיִּם, וְצוֹעֲרֵי הַלְוִיִּם הָיוּ נִקְרָאִין: 
+</p></div><div class="heb-s"><p>אין פוחתין משנים עשר לוים עומדים על הדוכן, ומוסיפין עד לעולם. אין קטן נכנס לעזרה לעבודה אלא בשעה שהלוים עומדים בשיר. ולא היו אומרים בנבל וכנור אלא בפה, כדי לתן תבל בנעימה. רבי אליעזר בן יעקב אומר, אין עולין למנין, ואין עומדים על הדוכן, אלא בארץ היו עומדין, וראשיהן מבין רגלי הלוים, וצוערי הלוים היו נקראין: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (2:6, 13b).</b> Il n'y a pas moins de douze Lévites debout sur l'estrade, et l'on peut en ajouter sans limite. Un mineur n'entre pas dans le parvis pour le service, sauf au moment où les Lévites se tiennent pour le chant ; et [les mineurs] ne jouaient ni de la harpe (nevel) ni du kinnor, mais chantaient de la bouche, pour donner de la saveur à la mélodie. Rabbi Eliézer ben Yaakov dit : ils ne comptent pas dans le nombre et ne montent pas sur l'estrade ; ils se tenaient à terre, leurs têtes entre les pieds des Lévites, et on les appelait les « tso'arei » des Lévites.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna fixe le <b>minimum de douze Lévites</b> sur l'estrade et décrit le rôle des jeunes Lévites. Le chant des enfants donne de la douceur à la mélodie des adultes.</p></div>
+  <div class="explication-bloc"><p>Le chœur des Lévites comptait au moins <b>douze</b> chanteurs, nombre qui correspond, selon Rav Pappa, au minimum des instruments (neuf kinnor, deux nevel, une cymbale) et au verset « lui, ses fils et ses frères : douze ». Les jeunes Lévites n'entraient pas au parvis pour un autre service ; ils n'y venaient qu'au moment du chant, pour y joindre leurs voix aiguës, qui « assaisonnaient » la mélodie des adultes.</p><p>Rabbi Eliézer ben Yaakov ajoute qu'ils ne comptaient pas parmi les douze et ne montaient pas sur l'estrade : ils se tenaient en bas, la tête à hauteur des pieds des Lévites. On les appelait « tso'arei » (ceux qui peinent) des Lévites, parce que les adultes, à la voix grave, ne pouvaient égaler leurs voix fines ; une baraïta dit « so'adei » (les aides).</p>
+<table style="width:100%; border-collapse:collapse; margin:12px 0;">
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Question</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Réponse</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Nombre minimum de Lévites</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Douze, sans maximum</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Quand un mineur entre-t-il au parvis ?</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Seulement au moment du chant</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Comment participe-t-il ?</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">De la voix, sans instrument</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon Rabbi Eliézer ben Yaakov</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Il ne compte pas et reste à terre, sous l'estrade</td></tr>
+</table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara relie les douze Lévites au nombre minimal des instruments : neuf harpes, deux lyres, une cymbale (Rav Pappa), nombre allusivement présent dans « lui, ses frères et ses fils étaient douze » (I Chroniques 25). Rabbi Yo'hanan tire du verset d'Esdras 3:9 la préférence d'avoir des enfants comme accompagnement. Rabbi Yehouda : la harpe du Temple avait sept cordes, celle des jours du Machia'h huit, celle du monde à venir dix. Pour la michna, il faut distinguer lyre et harpe ; dans l'avenir, l'ajout de cordes rapproche la harpe de la lyre. <i>Tsoarei</i> : à cause de la voix aiguë (<i>tsa'ar</i>) des enfants, ou « <i>soadei</i> », aides.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que le mineur n'entre pas au parvis pour un autre service (balayer, fermer les portes), et que sa voix fine adoucit celle des adultes. La Guemara tire l'usage d'accompagner les adultes de jeunes chanteurs d'un verset d'Ezra (« Yechoua, ses fils et ses frères ») ; les Tossafot discutent comment ce verset prouve la présence des mineurs au moment du chant.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La michna décrit le Temple, sans application directe aujourd'hui, mais illustre l'importance du chant des enfants et de l'éducation à la liturgie. Voir <a href='guemara_Arakhin.11.html'>Arakhin 11</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>La règle concerne le Temple. L'usage de faire chanter des enfants avec l'officiant dans certaines prières en garde un écho. Voir le <a href="guemara_Arakhin.13.html">daf 13</a> et le <a href="guemara_Arakhin.11.html">daf 11</a> sur le chant des Lévites. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

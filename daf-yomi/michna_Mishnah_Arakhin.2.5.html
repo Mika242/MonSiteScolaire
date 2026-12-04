@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 5 · Daf 13a</h1>
     <p>Chapitre 2, Michna 5</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.2.5.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.13.html">Guemara du daf 13 →</a></div>
   </div>
 </header>
 
@@ -141,51 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֵין פּוֹחֲתִין מִשִּׁשָּׁה טְלָאִים הַמְבֻקָּרִין בְּלִשְׁכַּת הַטְּלָאִים, כְּדַי לַשַּׁבָּת וְלִשְׁנֵי יָמִים טוֹבִים שֶׁל רֹאשׁ הַשָּׁנָה, וּמוֹסִיפִין עַד לְעוֹלָם. אֵין פּוֹחֲתִין מִשְּׁתֵּי חֲצוֹצְרוֹת, וּמוֹסִיפִין עַד לְעוֹלָם. אֵין פּוֹחֲתִין מִתִּשְׁעָה כִנּוֹרוֹת, וּמוֹסִיפִין עַד לְעוֹלָם. וְהַצִּלְצָל לְבָד: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (2:5, 13a).</b> On ne tient pas moins de six agneaux inspectés dans la chambre des agneaux, assez pour le chabbat et pour les deux jours de Roch Hachana ; on peut en ajouter sans limite. On ne joue pas de moins de deux trompettes, et on peut en ajouter sans limite. On ne joue pas de moins de neuf harpes, et on peut en ajouter sans limite. Quant à la cymbale, elle jouait seule.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>One maintains <b>no fewer than six lambs that</b> have been <b>inspected</b> for blemishes <b>in the Chamber of the Lambs,</b> which are <b>sufficient for</b> the offerings of <b>Shabbat and for the</b> two <b>Festival days of Rosh HaShana</b> that may occur adjacent to it. <b>And one may add</b> inspected lambs <b>up to an infinite</b> number. One plays <b>no fewer than two trumpets</b> and no fewer <b>than nine harps</b> in the Temple, <b>and one may add up to an infinite</b> number. <b>And the cymbal</b> was played <b>alone,</b> and none may be added to it.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֵין פּוֹחֲתִין מִשִּׁשָּׁה טְלָאִים הַמְבֻקָּרִין בְּלִשְׁכַּת הַטְּלָאִים, כְּדַי לַשַּׁבָּת וְלִשְׁנֵי יָמִים טוֹבִים שֶׁל רֹאשׁ הַשָּׁנָה, וּמוֹסִיפִין עַד לְעוֹלָם. אֵין פּוֹחֲתִין מִשְּׁתֵּי חֲצוֹצְרוֹת, וּמוֹסִיפִין עַד לְעוֹלָם. אֵין פּוֹחֲתִין מִתִּשְׁעָה כִנּוֹרוֹת, וּמוֹסִיפִין עַד לְעוֹלָם. וְהַצִּלְצָל לְבָד: 
+</p></div><div class="heb-s"><p>אין פוחתין מששה טלאים המבקרין בלשכת הטלאים, כדי לשבת ולשני ימים טובים של ראש השנה, ומוסיפין עד לעולם. אין פוחתין משתי חצוצרות, ומוסיפין עד לעולם. אין פוחתין מתשעה כנורות, ומוסיפין עד לעולם. והצלצל לבד: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (2:5, 13a).</b> On ne garde pas moins de six agneaux examinés (sans défaut) dans la salle des agneaux, de quoi suffire pour un Chabbat et les deux jours de fête de Roch haChana ; et l'on peut en ajouter sans limite. On n'emploie pas moins de deux trompettes, et l'on peut en ajouter sans limite ; pas moins de neuf harpes (kinnor), et l'on peut en ajouter sans limite ; et la cymbale est seule.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna fixe les <b>minimums d'agneaux et d'instruments</b> du Temple : six agneaux inspectés, deux trompettes, neuf harpes, et une seule cymbale. Dans chaque cas sauf la cymbale, on peut ajouter à volonté.</p>
+  <div class="explication-bloc"><p>La michna continue la liste des minimums du Temple. La salle des agneaux devait contenir en permanence <b>six agneaux</b> déjà examinés. La Guemara explique que ce n'est pas un calcul pour Chabbat et Roch haChana (qui demanderaient bien plus d'agneaux), mais un simple moyen mnémotechnique : chaque agneau du sacrifice perpétuel doit être examiné <b>quatre jours</b> avant son abattage (comme l'agneau pascal, pris le dix et abattu le quatorze), et il faut donc toujours six agneaux en réserve pour trois jours de sacrifices perpétuels (deux par jour).</p><p>Pour la musique : au moins deux trompettes (au plus cent vingt selon Rav Houna, d'après le verset de la dédicace du Temple de Salomon), au moins neuf harpes, sans maximum, et une seule cymbale, que jouait Assaf : la paire de plaques frappées l'une contre l'autre compte comme un seul instrument.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Objet</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Agneaux inspectés</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">6</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans limite</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trompettes</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans limite</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Harpes</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">9</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans limite</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cymbale</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">1</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">1 (seule)</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Élément</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Agneaux examinés en réserve</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Six</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans limite</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trompettes</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Deux</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans limite (cent vingt selon Rav Houna)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Harpes (kinnor)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Neuf</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans limite</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cymbale</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Une seule</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Une seule</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (13a) comprend les six agneaux comme la réserve générale pour l'année : chaque agneau doit être inspecté quatre jours avant l'immolation, d'où six agneaux pour trois jours ordinaires. La mention du chabbat et de Roch Hachana est un simple moyen mnémotechnique. Rav Houna : on peut jouer jusqu'à cent vingt trompettes (II Chroniques 5:12). La cymbale était seule : Asaph jouait les « cymbales ».</p></div>
+  <div class="explication-bloc"><p>Rachi note que la raison du chiffre de neuf harpes n'est pas expliquée, et que la cymbale est faite de deux larges plaques de métal frappées l'une contre l'autre. Les Tossafot précisent que « sans limite » vaut pour l'embellissement du commandement, et que Rav Houna fixe seulement jusqu'où il convient d'aller.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La michna décrit le Temple. L'inspection des animaux avant le sacrifice est une règle de la Torah ; le principe d'examiner quatre jours à l'avance vient de la comparaison avec l'agneau de Pessa'h. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Ces règles concernent le Temple. On en retient l'idée d'examiner une offrande à l'avance et de préparer un commandement avec soin. Voir le <a href="guemara_Arakhin.13.html">daf 13</a> et la michna <a href="michna_Mishnah_Arakhin.2.3.html">2:3</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

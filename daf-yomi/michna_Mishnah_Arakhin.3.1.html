@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 1 · Daf 13b</h1>
     <p>Chapitre 3, Michna 1</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.3.1.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.13.html">Guemara du daf 13 →</a></div>
   </div>
 </header>
 
@@ -141,51 +183,43 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>יֵשׁ בָּעֲרָכִין לְהָקֵל וּלְהַחֲמִיר, בִּשְׂדֵה אֲחֻזָּה לְהָקֵל וּלְהַחֲמִיר, בְּשׁוֹר הַמּוּעָד שֶׁהֵמִית אֶת הָעֶבֶד לְהָקֵל וּלְהַחֲמִיר, בָּאוֹנֵס וּבַמְּפַתֶּה וּבַמּוֹצִיא שֵׁם רָע לְהָקֵל וּלְהַחֲמִיר. יֵשׁ בָּעֲרָכִין לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁהֶעֱרִיךְ אֶת הַנָּאֶה שֶׁבְּיִשְׂרָאֵל וְאֶת הַכָּעוּר שֶׁבְּיִשְׂרָאֵל, נוֹתֵן חֲמִשִּׁים סָלַע. וְאִם אָמַר הֲרֵי דָמָיו עָלָי, נוֹתֵן אֶת שָׁוְיוֹ: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (3:1, 13b).</b> Il y a des cas de souplesse et de rigueur pour les évaluations, pour le champ de patrimoine, pour le bœuf averti qui a tué un esclave, et pour le violeur, le séducteur et celui qui diffame. Pour les évaluations : celui qui s'engage à donner l'évaluation du plus beau ou du plus laid d'Israël donne cinquante <i>sela</i> ; s'il dit « que sa valeur soit sur moi », il donne sa valeur.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>There are</b> <i>halakhot</i> <b>with regard to valuations that are lenient and</b> others <b>that are stringent; and</b> there are <i>halakhot</i> <b>with regard to an ancestral field that are lenient and</b> others <b>that are stringent; and</b> there are <i>halakhot</i> <b>with regard to a forewarned ox that killed</b> a Canaanite <b>slave that are lenient and</b> others <b>that are stringent;</b> and there are <i>halakhot</i> <b>with regard to a rapist, and a seducer, and a defamer that are lenient and</b> others <b>that are stringent.</b> <b>There are</b> <i>halakhot</i> <b>with regard to valuations that are lenient and</b> others <b>that are stringent; how so? Both</b> in the case of one <b>who took</b> a vow of <b>valuation</b> to donate the fixed value <b>of the</b> most <b>attractive among the Jewish people and</b> in the case of one who took a vow of valuation to donate the fixed value of <b>the</b> most <b>unsightly among the Jewish people, he gives</b> the fixed payment of <b>fifty <i>sela</i>,</b> shekels, to the Temple treasury (see Leviticus 27:3). <b>And if</b> one <b>said: It</b> is incumbent <b>upon me</b> to donate the <b>assessment</b> of another to the Temple treasury, <b>he gives the price</b> for that person if sold as a slave, a sum that can be more or less than fifty shekels.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>יֵשׁ בָּעֲרָכִין לְהָקֵל וּלְהַחֲמִיר, בִּשְׂדֵה אֲחֻזָּה לְהָקֵל וּלְהַחֲמִיר, בְּשׁוֹר הַמּוּעָד שֶׁהֵמִית אֶת הָעֶבֶד לְהָקֵל וּלְהַחֲמִיר, בָּאוֹנֵס וּבַמְּפַתֶּה וּבַמּוֹצִיא שֵׁם רָע לְהָקֵל וּלְהַחֲמִיר. יֵשׁ בָּעֲרָכִין לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁהֶעֱרִיךְ אֶת הַנָּאֶה שֶׁבְּיִשְׂרָאֵל וְאֶת הַכָּעוּר שֶׁבְּיִשְׂרָאֵל, נוֹתֵן חֲמִשִּׁים סָלַע. וְאִם אָמַר הֲרֵי דָמָיו עָלָי, נוֹתֵן אֶת שָׁוְיוֹ: 
+</p></div><div class="heb-s"><p>יש בערכין להקל ולהחמיר, בשדה אחזה להקל ולהחמיר, בשור המועד שהמית את העבד להקל ולהחמיר, באונס ובמפתה ובמוציא שם רע להקל ולהחמיר. יש בערכין להקל ולהחמיר. כיצד. אחד שהעריך את הנאה שבישראל ואת הכעור שבישראל, נותן חמשים סלע. ואם אמר הרי דמיו עלי, נותן את שויו: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (3:1, 13b).</b> Il y a dans les évaluations [des règles] pour alléger et pour aggraver ; dans le champ de patrimoine, pour alléger et pour aggraver ; dans le bœuf averti qui a tué un esclave, pour alléger et pour aggraver ; dans le violeur, le séducteur et le diffamateur, pour alléger et pour aggraver. Il y a dans les évaluations pour alléger et pour aggraver : comment ? Celui qui a évalué le plus beau d'Israël ou le plus laid d'Israël donne cinquante sela ; et s'il a dit « sa valeur sur moi », il donne ce qu'il vaut.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna ouvre le chapitre 3 (« Yesh baarakhin ») par une liste de cas où la loi est tantôt <b>indulgente</b>, tantôt <b>stricte</b> : l'évaluation, le champ de patrimoine, le bœuf averti qui tue un esclave, le violeur, le séducteur et le diffamateur. Elle commence par le premier : l'évaluation.</p>
+  <div class="explication-bloc"><p>Le chapitre 3 (« Yech baArakhin ») réunit des cas où la Torah fixe un <b>montant forfaitaire</b>, qui peut être plus avantageux ou plus lourd qu'une estimation réelle. Pour l'évaluation (érekh), la Torah fixe la somme selon l'âge et le sexe, sans regarder la personne : qu'on ait évalué le plus beau ou le plus laid des hommes de vingt à soixante ans, on paie cinquante sela. C'est un allègement si la personne vaudrait davantage sur le marché, une aggravation si elle vaut moins.</p><p>Celui qui a dit « sa valeur (damav) sur moi » s'engage au contraire à payer le prix réel de la personne, estimée comme un esclave sur le marché. Les autres cas (champ de patrimoine, bœuf qui a tué un esclave, violeur, séducteur et diffamateur) sont expliqués dans les michnayot suivantes (daf 14 et 15).</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Souplesse et rigueur (début)</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cinquante sela pour tout, beau ou laid ; sa valeur de marché si l'on dit « sa valeur sur moi »</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Champ de patrimoine</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Voir la suite du chapitre</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Bœuf averti et esclave</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Voir la suite du chapitre</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Violeur, séducteur, diffamateur</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Voir la suite du chapitre</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Engagement</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Somme due</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Son évaluation (érekh) sur moi »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La somme fixe de la Torah (cinquante sela pour un homme de vingt à soixante ans), quelle que soit la personne</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Sa valeur (damav) sur moi »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le prix réel de la personne, estimée comme un esclave</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (13b) déduit de la michna que si le vœu d'évaluation vise un non-Juif, il donne aussi une somme fixe, et se demande si cela contredit Rabbi Méir (michna 5b), pour qui un non-Juif ne peut être évalué que par un Juif. Elle répond que cela s'accorde à Rabbi Méir : même dans ce cas, la somme est fixe.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que l'aggravation porte sur le plus laid, qui ne vaut peut-être que cinq sela et pour qui l'on donne cinquante, et l'allègement sur le plus beau, qui vaut beaucoup plus. La Guemara (13b-14a) se demande pourquoi la michna dit « d'Israël » et si un non-Juif peut être évalué, selon Rabbi Meïr.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La michna fixe le principe de l'évaluation : une somme fixe selon l'âge et le sexe (Lévitique 27), indépendante de la beauté ou de la force. La somme dite « selon sa valeur » est la valeur de marché. Aujourd'hui, ces vœux sont rares. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les évaluations ne s'appliquent pas aujourd'hui. Les cas parallèles du séducteur et du diffamateur relèvent du droit matrimonial et de l'interdit de la médisance (voir le <a href="guemara_Arakhin.15.html">daf 15</a>). Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
