@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 2 · Daf 14a</h1>
     <p>Chapitre 3, Michna 2</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.3.2.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.14.html">Guemara du daf 14 →</a></div>
   </div>
 </header>
 
@@ -141,49 +183,43 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>בִּשְׂדֵה אֲחֻזָּה לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד הַמַּקְדִּישׁ בְּחוֹלַת הַמָּחוֹז וְאֶחָד הַמַּקְדִּישׁ בְּפַרְדְּסוֹת סְבַּסְטִי, נוֹתֵן בְּזֶרַע חֹמֶר שְׂעֹרִים חֲמִשִּׁים שֶׁקֶל כֶּסֶף. וּבִשְׂדֵה מִקְנָה, נוֹתֵן אֶת שָׁוְיוֹ. רַבִּי אֱלִיעֶזֶר אוֹמֵר, אֶחָד שְׂדֵה אֲחֻזָּה וְאֶחָד שְׂדֵה מִקְנָה. מַה בֵּין שְׂדֵה אֲחֻזָּה לִשְׂדֵה מִקְנָה. אֶלָּא שֶׁבִּשְׂדֵה אֲחֻזָּה נוֹתֵן חֹמֶשׁ, וּבִשְׂדֵה מִקְנָה אֵינוֹ נוֹתֵן חֹמֶשׁ: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (3:2, 14a).</b> Il y a des cas de souplesse et de rigueur pour le champ de patrimoine. Que celui qui consacre un champ de patrimoine sur les sables pauvres autour de la ville, ou sur les vergers de Sébaste, paie cinquante <i>sela</i> d'argent pour chaque surface où l'on sème un <i>kor</i> d'orge (Lévitique 27:16). Pour un champ acheté qu'il consacre, il donne sa valeur : plus ou moins de cinquante. Rabbi Eliézer dit : pour le champ acheté comme pour le champ de patrimoine, il donne cinquante <i>sela</i> par surface d'un <i>kor</i> ; la différence est que, pour le champ de patrimoine, on ajoute un cinquième, et pas pour le champ acheté.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>There are halakhot with regard to an ancestral field that are lenient and others that are stringent. How so? Both one who consecrates an ancestral field in the low-quality sands of the areas surrounding the city and one who consecrates the high-quality orchards of Sebastia gives a redemption payment of fifty silver shekels for every area fit for sowing a kor of barley (Leviticus 27:16). And with regard to a purchased field that one consecrates, he gives its value as redemption. Rabbi Eliezer says: With regard to both a purchased field and an ancestral field, one gives fifty silver shekels per kor; the difference is that for an ancestral field one adds one-fifth, and for a purchased field one does not.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>בִּשְׂדֵה אֲחֻזָּה לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד הַמַּקְדִּישׁ בְּחוֹלַת הַמָּחוֹז וְאֶחָד הַמַּקְדִּישׁ בְּפַרְדְּסוֹת סְבַּסְטִי, נוֹתֵן בְּזֶרַע חֹמֶר שְׂעֹרִים חֲמִשִּׁים שֶׁקֶל כֶּסֶף. וּבִשְׂדֵה מִקְנָה, נוֹתֵן אֶת שָׁוְיוֹ. רַבִּי אֱלִיעֶזֶר אוֹמֵר, אֶחָד שְׂדֵה אֲחֻזָּה וְאֶחָד שְׂדֵה מִקְנָה. מַה בֵּין שְׂדֵה אֲחֻזָּה לִשְׂדֵה מִקְנָה. אֶלָּא שֶׁבִּשְׂדֵה אֲחֻזָּה נוֹתֵן חֹמֶשׁ, וּבִשְׂדֵה מִקְנָה אֵינוֹ נוֹתֵן חֹמֶשׁ: 
+</p></div><div class="heb-s"><p>בשדה אחזה להקל ולהחמיר. כיצד. אחד המקדיש בחולת המחוז ואחד המקדיש בפרדסות סבסטי, נותן בזרע חמר שערים חמשים שקל כסף. ובשדה מקנה, נותן את שויו. רבי אליעזר אומר, אחד שדה אחזה ואחד שדה מקנה. מה בין שדה אחזה לשדה מקנה. אלא שבשדה אחזה נותן חמש, ובשדה מקנה אינו נותן חמש: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (3:2, 14a).</b> Dans le champ de patrimoine, pour alléger et pour aggraver : comment ? Celui qui consacre [un champ] dans les sables de la banlieue (‘holat hamé'hoz) comme celui qui consacre dans les vergers de Sébaste donne, pour [chaque surface d']ensemencement d'un 'homer d'orge, cinquante sicles d'argent ; et pour un champ acheté, il donne sa valeur. Rabbi Éliézer dit : le champ acheté et le champ de patrimoine sont semblables ; quelle différence entre le champ de patrimoine et le champ acheté ? Pour le champ de patrimoine, il donne le cinquième ; pour le champ acheté, il ne donne pas le cinquième.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna compare le <b>champ de patrimoine</b> (hérité) et le <b>champ acheté</b> consacrés au Temple. Pour le champ de patrimoine, le rachat est fixe : cinquante <i>sela</i> par surface semée d'un <i>kor</i> d'orge, quelle que soit la qualité de la terre. Pour le champ acheté, le rachat se fait à la valeur réelle. Rabbi Eliézer aligne le champ acheté sur le tarif fixe, mais sans le cinquième supplémentaire.</p>
+  <div class="explication-bloc"><p>La Torah (Lévitique 27:16) fixe le rachat d'un <b>champ de patrimoine</b> (hérité) consacré au Temple selon sa surface et non selon sa qualité : cinquante sicles pour la surface où l'on sème un 'homer (un kor) d'orge, pour tout un cycle de Jubilé (on retranche un sela et un pondion par année écoulée). Qu'il s'agisse de terres sablonneuses autour d'une ville, abîmées par le passage, ou des magnifiques vergers de Sébaste, la somme est la même : avantage pour le bon champ, charge pour le mauvais.</p><p>Le <b>champ acheté</b> (sedé miknah), qui retournera de toute façon à son propriétaire d'origine au Jubilé, se rachète au contraire à sa valeur réelle (« le compte de ton évaluation », Lévitique 27:23). Rabbi Éliézer, par une analogie (« il comptera » – « il comptera »), le soumet lui aussi au tarif fixe ; la seule différence serait que le propriétaire qui rachète son champ de patrimoine ajoute un cinquième, et non celui qui rachète un champ acheté.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Rachat selon les Sages</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Rachat selon Rabbi Eliézer</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Champ de patrimoine</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sela par kor, plus un cinquième</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sela par kor, plus un cinquième</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Champ acheté</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sa valeur réelle, sans cinquième</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sela par kor, sans cinquième</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Champ consacré</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Premier Tanna</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Éliézer</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">De patrimoine</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sicles par surface d'un kor d'orge, plus un cinquième si le propriétaire rachète</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Idem</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Acheté</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sa valeur réelle, sans cinquième</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sicles par surface d'un kor, sans cinquième</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (14a) examine ce qui se passe quand le champ est planté d'arbres. Pour Rav Houna, celui qui consacre un champ plein d'arbres rachète les arbres à leur valeur puis la terre au tarif fixe : on consacre « généreusement ». Rav Na'hman objecte avec la michna (les vergers de Sébaste) et deux baraïtot. Rav Houna répond que la baraïta suit Rabbi Chimon, pour qui on consacre « avec parcimonie ». La Guemara discute aussi le champ acheté auprès du père avant son décès : Rabbi Yehouda et Rabbi Chimon le considèrent comme champ de patrimoine, Rabbi Méir comme champ acheté.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que « ‘holat hamé'hoz » désigne les terres sablonneuses autour d'une ville, peu estimées, et Sébaste des vignobles de grande qualité. La Guemara (14a-b) discute si les arbres sont rachetés avec le sol ou à part (Rav Houna : à part, car on consacre « d'un bon œil ») et si les Sages admettent l'analogie de Rabbi Éliézer pour le cinquième (Rava : non, car deux versets qui enseignent la même chose n'apprennent rien aux autres cas).</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Les lois du champ consacré (<i>sadé ahouza</i>) ne s'appliquent plus aujourd'hui, car elles dépendent du Jubilé et du Temple. Elles illustrent des principes encore étudiés : le sens de la consécration, la détermination du bien consacré et le rôle du temps du rachat. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les consécrations au Temple et leur rachat ne s'appliquent pas aujourd'hui. Les lois des ventes de champs et du retour au Jubilé sont étudiées aux <a href="guemara_Arakhin.14.html">daf 14</a> et suivants. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

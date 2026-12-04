@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 4 · Daf 14b</h1>
     <p>Chapitre 3, Michna 4</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.3.4.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.14.html">Guemara du daf 14 →</a></div>
   </div>
 </header>
 
@@ -141,50 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>בָּאוֹנֵס וּבַמְפַתֶּה לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁאָנַס וּפִתָּה אֶת הַגְּדוֹלָה שֶׁבַּכְּהֻנָּה וְאֶת הַקְּטַנָּה שֶׁבְּיִשְׂרָאֵל, נוֹתֵן חֲמִשִּׁים סֶלַע. וְהַבּשֶׁת וְהַפְּגָם, הַכֹּל לְפִי הַמְבַיֵּשׁ וְהַמִּתְבַּיֵּשׁ: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (3:4, 14b).</b> Il y a des cas de souplesse et de rigueur pour le violeur et le séducteur. Qu'il s'agisse de la jeune fille la plus noble parmi les prêtres ou de la plus humble des Israélites, il donne cinquante <i>sela</i> d'amende (Deutéronome 22:29). Les paiements pour la honte et la dégradation sont évalués selon celui qui humilie et celui qui est humilié.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>There are <i>halakhot</i> <b>with regard to a rapist and with regard to a seducer that are lenient and</b> others <b>that are stringent; how so? Both</b> one <b>who raped or seduced</b> a young woman <b>who is</b> the most <b>prominent in the priesthood and</b> one who raped or seduced a young woman who is <b>the lowliest among the Israelites gives</b> the payment of <b>fifty <i>sela</i>,</b> the fine stated in the Torah (see Deuteronomy 22:29). <b>And</b> the payments for <b>humiliation and</b> for <b>degradation</b> resulting from being raped or seduced are assessed differentially; it is <b>all based on the one who humiliates and the one who is humiliated.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>בָּאוֹנֵס וּבַמְפַתֶּה לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁאָנַס וּפִתָּה אֶת הַגְּדוֹלָה שֶׁבַּכְּהֻנָּה וְאֶת הַקְּטַנָּה שֶׁבְּיִשְׂרָאֵל, נוֹתֵן חֲמִשִּׁים סֶלַע. וְהַבּשֶׁת וְהַפְּגָם, הַכֹּל לְפִי הַמְבַיֵּשׁ וְהַמִּתְבַּיֵּשׁ: 
+</p></div><div class="heb-s"><p>באונס ובמפתה להקל ולהחמיר. כיצד. אחד שאנס ופתה את הגדולה שבכהנה ואת הקטנה שבישראל, נותן חמשים סלע. והבשת והפגם, הכל לפי המביש והמתביש: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (3:4, 14b).</b> Dans le violeur et le séducteur, pour alléger et pour aggraver : comment ? Celui qui a violé ou séduit la plus noble des filles de cohanim ou la plus humble d'Israël donne cinquante sela ; mais la honte et la dépréciation, tout est selon celui qui fait honte et celle qui est humiliée.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna fixe l'<b>amende</b> du violeur et du séducteur à cinquante <i>sela</i> pour toute jeune fille, quel que soit son rang. Mais les réparations pour la <b>honte</b> et la <b>dégradation</b> varient selon les personnes en cause.</p>
+  <div class="explication-bloc"><p>La Torah fixe pour le violeur et le séducteur d'une jeune fille une amende de <b>cinquante sela</b> (Deutéronome 22:29), identique pour toutes : c'est une aggravation pour la plus humble, un allègement pour la plus noble. Mais il doit aussi payer la <b>honte</b> (bochet) et la <b>dépréciation</b> (pegam), qui s'estiment selon la personne : la honte dépend du rang de celui qui l'a causée et de celle qui l'a subie, et la dépréciation se mesure, selon la Guemara de Ketoubot, à la différence de prix qu'on donnerait pour une servante vierge ou non.</p><p>La Guemara demande pourquoi ces paiements s'ajoutent aux cinquante sela, et Rav Zeira répond d'abord : sinon l'on dirait « pour une fille de rois cinquante, pour une fille du peuple cinquante ? ». Abayé objecte qu'on pourrait en dire autant de l'esclave (celui qui perce des perles et celui qui coud valent tous deux trente sela) ; Rav Zeira propose alors une autre preuve (daf 15).</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Élément</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Montant</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Amende (kenas)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sela, fixe</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Honte (boshet)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon l'agresseur et la victime</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Dégradation (pegam)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon l'agresseur et la victime</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Paiement</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Montant</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Amende (kenas)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cinquante sela, fixe</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Honte (bochet)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon celui qui fait honte et celle qui est humiliée</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Dépréciation (pegam)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon la perte de valeur estimée</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (14b-15a) demande pourquoi le violeur paie en plus de l'amende. Rav Zeira : cinquante <i>sela</i> ne peuvent couvrir toutes les réparations, sinon on dirait que violer la fille d'un roi coûte autant que violer une fille ordinaire. Abaye objecte avec le cas de l'esclave et propose : le verset dit « parce qu'il l'a humiliée » (22:29), donc cinquante pour la torture seulement. Rava : cinquante pour le plaisir seulement, donc il reste des réparations pour la honte et la dégradation.</p></div>
+  <div class="explication-bloc"><p>Rachi et les Tossafot renvoient à Ketoubot 40a pour l'estimation de la dépréciation. Les Tossafot se demandent pourquoi la Guemara parle d'une « fille de rois » alors que la michna parle de la plus noble des filles de cohanim.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Les amendes de la Torah (<i>kenassot</i>) ne sont pas fixées aujourd'hui par un tribunal, mais l'agresseur reste redevable des dommages réels, de la honte et du préjudice (voir <a href='../choulhan-aroukh/hm_420.html'>'Hochen Michpat 420</a>). Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Ces amendes sont exposées en détail dans le traité Ketoubot (chapitre 3) ; elles ne sont pas perçues aujourd'hui sans juges ordonnés. Voir le <a href="guemara_Arakhin.15.html">daf 15</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

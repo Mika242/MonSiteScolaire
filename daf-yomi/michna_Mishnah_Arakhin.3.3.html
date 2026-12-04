@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 3 · Daf 14b</h1>
     <p>Chapitre 3, Michna 3</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.3.3.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.14.html">Guemara du daf 14 →</a></div>
   </div>
 </header>
 
@@ -141,50 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>בְּשׁוֹר הַמּוּעָד שֶׁהֵמִית אֶת הָעֶבֶד לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁהֵמִית אֶת הַנָּאֶה שֶׁבָּעֲבָדִים וְאֶת הַכָּעוּר שֶׁבָּעֲבָדִים, נוֹתֵן שְׁלשִׁים סֶלַע. הֵמִית בֶּן חוֹרִין, נוֹתֵן אֶת שָׁוְיוֹ. חָבַל בָּזֶה וּבָזֶה, מְשַׁלֵּם נֶזֶק שָׁלֵם: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (3:3, 14b).</b> Il y a des cas de souplesse et de rigueur pour le bœuf averti qui a tué un esclave cananéen. Que l'esclave soit le plus beau ou le plus laid, le propriétaire du bœuf donne trente <i>sela</i> (Exode 21:32). S'il a tué un homme libre, il donne sa valeur à ses héritiers, qui peut être plus ou moins de trente. S'il a blessé cet esclave ou cet homme libre, il paie le dommage complet.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>There are <i>halakhot</i> <b>with regard to a forewarned ox that killed</b> a Canaanite <b>slave that are lenient and</b> others <b>that are stringent; how so? Both</b> in the case of an ox <b>that killed the</b> most <b>attractive among the slaves,</b> whose value is great, <b>and</b> likewise in the case of one that killed <b>the</b> most <b>unsightly among the slaves,</b> whose value is minimal, its owner <b>gives</b> payment of <b>thirty <i>sela</i>,</b> the fine stated in the Torah (Exodus 21:32), to the owner of the slave. If the ox <b>killed a freeman,</b> its owner <b>gives his price</b> as payment to his heirs. This sum can be more or less than thirty shekels. If the ox <b>injured this</b> slave <b>or that</b> freeman, <b>he gives</b> payment of the <b>full</b> cost of the <b>damage</b> as compensation.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>בְּשׁוֹר הַמּוּעָד שֶׁהֵמִית אֶת הָעֶבֶד לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁהֵמִית אֶת הַנָּאֶה שֶׁבָּעֲבָדִים וְאֶת הַכָּעוּר שֶׁבָּעֲבָדִים, נוֹתֵן שְׁלשִׁים סֶלַע. הֵמִית בֶּן חוֹרִין, נוֹתֵן אֶת שָׁוְיוֹ. חָבַל בָּזֶה וּבָזֶה, מְשַׁלֵּם נֶזֶק שָׁלֵם: 
+</p></div><div class="heb-s"><p>בשור המועד שהמית את העבד להקל ולהחמיר. כיצד. אחד שהמית את הנאה שבעבדים ואת הכעור שבעבדים, נותן שלשים סלע. המית בן חורין, נותן את שויו. חבל בזה ובזה, משלם נזק שלם: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (3:3, 14b).</b> Dans le bœuf averti qui a tué un esclave, pour alléger et pour aggraver : comment ? Qu'il ait tué le plus beau des esclaves ou le plus laid des esclaves, [le propriétaire] donne trente sela. S'il a tué un homme libre, il donne sa valeur. S'il a blessé l'un ou l'autre, il paie le dommage complet.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna traite du <b>bœuf averti</b> qui a tué. Pour un esclave, l'amende est fixe : trente <i>sela</i> quelle que soit sa valeur. Pour un homme libre, la compensation (<i>kofer</i>) est la valeur de la personne. Pour une blessure, on paie le dommage réel.</p>
+  <div class="explication-bloc"><p>Le bœuf « averti » (mou'ad) est celui qui a déjà encorné trois fois : son propriétaire, prévenu, est pleinement responsable. S'il tue un esclave cananéen, la Torah (Exode 21:32) fixe une amende de <b>trente sela</b> au maître, quelle que soit la valeur de l'esclave : allègement si l'esclave était précieux, aggravation s'il valait peu. S'il tue un homme libre, le propriétaire paie la « rançon » (kofer), c'est-à-dire la valeur de la victime, que l'on estime comme le prix d'un esclave.</p><p>S'il ne fait que blesser, il n'y a plus de somme fixe : le propriétaire paie le dommage complet. La Guemara remarque que la michna parle du bœuf averti ; elle répond que même Rabbi Akiva, qui fait payer le dommage complet au bœuf « innocent » qui blesse un homme, peut l'admettre : la michna parle du bœuf averti parce que l'amende pour la mort d'un homme ne s'applique qu'à lui.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Victime</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Paiement</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Esclave tué</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trente sela, valeur fixe</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Homme libre tué</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sa valeur, aux héritiers</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Esclave ou homme libre blessé</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Dommage complet</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Paiement</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le bœuf averti tue un esclave</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trente sela, quel que soit l'esclave</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Il tue un homme libre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La valeur de la victime (rançon)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Il blesse l'un ou l'autre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le dommage complet</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (14b) déduit de la mention du « bœuf averti » qu'un bœuf non averti ne paie pas la totalité pour un homme libre, mais seulement la moitié : elle se demande si cela contredit Rabbi Akiva (Baba Kama 33a), pour qui le propriétaire du bœuf non averti paie aussi le plein dommage. Réponse : la michna cite le bœuf averti seulement parce qu'elle veut aussi traiter le cas du mort, qui n'existe que pour lui.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que la rançon pour un homme libre se calcule selon la valeur de la victime (Bava Kamma 40a), et que le bœuf « innocent » (tam) ne paie pas l'amende de l'esclave (« le propriétaire du bœuf est quitte »). Les Tossafot précisent sur quelle partie de la michna porte la question liée à Rabbi Akiva.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Cette michna fixe l'amende d'un esclave à trente <i>sela</i> (Exode 21:32), qu'il vaille plus ou moins ; elle n'est plus appliquée, faute de tribunal compétent pour les amendes. Voir aussi <a href='guemara_Bava_Metzia.75.html'>Bava Metsia 75</a> pour les règles de paiements. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les lois des dommages causés par un animal relèvent de 'Hochen Michpat ; les amendes fixes de la Torah (comme les trente sela) ne sont pas perçues aujourd'hui hors de la Terre d'Israël et sans juges ordonnés. Voir le <a href="guemara_Arakhin.14.html">daf 14</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
