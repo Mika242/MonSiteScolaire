@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 3 · Daf 20a</h1>
     <p>Chapitre 5, Michna 3</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.5.3.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.20.html">Guemara du daf 20 →</a></div>
   </div>
 </header>
 
@@ -141,51 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>חֲצִי עֶרְכִּי עָלָי, נוֹתֵן חֲצִי עֶרְכּוֹ. עֵרֶךְ חֶצְיִי עָלָי, נוֹתֵן עֵרֶךְ כֻּלּוֹ. חֲצִי דָמַי עָלָי, נוֹתֵן חֲצִי דָמָיו. דְּמֵי חֶצְיִי עָלָי, נוֹתֵן דְּמֵי כֻלּוֹ. זֶה הַכְּלָל, דָּבָר שֶׁהַנְּשָׁמָה תְלוּיָה בוֹ, נוֹתֵן עֵרֶךְ כֻּלּוֹ: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (5:3, 20a).</b> Celui qui dit « à moi la moitié de mon évaluation » donne la moitié de son évaluation ; mais celui qui dit « l'évaluation de la moitié de moi » donne l'évaluation de tout son être. De même, « la moitié de mon estimation » : la moitié de son estimation ; « l'estimation de la moitié de moi » : l'estimation de tout son être. C'est la règle : celui qui vœue ce dont dépend l'âme donne l'estimation de tout son être.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>One who says: It is incumbent <b>upon me</b> to donate <b>half of my valuation, gives half of his valuation.</b> But one who says: It is incumbent <b>upon me</b> to donate <b>the valuation of half of me, gives the valuation of his entire</b> self. Likewise, one who says: It is incumbent <b>upon me</b> to donate <b>half of my assessment, gives half of his assessment;</b> one who says: It is incumbent <b>upon me</b> to donate <b>the assessment of half of me, gives the assessment of his entire</b> self. <b>This is the principle:</b> One who takes a vow with regard to <b>an item upon which the soul is dependent gives the assessment of his entire</b> self.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>חֲצִי עֶרְכִּי עָלָי, נוֹתֵן חֲצִי עֶרְכּוֹ. עֵרֶךְ חֶצְיִי עָלָי, נוֹתֵן עֵרֶךְ כֻּלּוֹ. חֲצִי דָמַי עָלָי, נוֹתֵן חֲצִי דָמָיו. דְּמֵי חֶצְיִי עָלָי, נוֹתֵן דְּמֵי כֻלּוֹ. זֶה הַכְּלָל, דָּבָר שֶׁהַנְּשָׁמָה תְלוּיָה בוֹ, נוֹתֵן עֵרֶךְ כֻּלּוֹ: 
+</p></div><div class="heb-s"><p>חצי ערכי עלי, נותן חצי ערכו. ערך חציי עלי, נותן ערך כלו. חצי דמי עלי, נותן חצי דמיו. דמי חציי עלי, נותן דמי כלו. זה הכלל, דבר שהנשמה תלויה בו, נותן ערך כלו: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (5:3, 20a).</b> « La moitié de mon évaluation sur moi » : il donne la moitié de son évaluation. « L'évaluation de ma moitié sur moi » : il donne son évaluation entière. « La moitié de ma valeur sur moi » : il donne la moitié de sa valeur. « La valeur de ma moitié sur moi » : il donne sa valeur entière. Voici la règle : une chose dont la vie dépend, il donne [la valeur] entière.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna distingue <b>la moitié de la valeur</b> (qui se paie par moitié) et <b>la valeur de la moitié de la personne</b> (qui se paie en entier), car une personne n'a de valeur que complète.</p>
+  <div class="explication-bloc"><p>La michna joue sur l'ordre des mots. « La moitié de mon évaluation » porte sur une <b>somme</b> : on peut promettre la moitié d'une somme, et il donne donc la moitié du barème. « L'évaluation de ma moitié » porte sur une <b>moitié de personne</b> : or on ne peut pas vivre coupé en deux, et la moitié du corps est donc une « chose dont la vie dépend » ; comme pour « l'évaluation de ma tête » ou « de mon foie » (michna 5:2), il donne l'évaluation entière.</p><p>La même distinction s'applique au vœu de valeur (damim). La Guemara (20a) explique pourquoi la règle de l'organe vital, écrite pour l'évaluation (« une évaluation de personnes », Lévitique 27:2), vaut aussi pour la valeur : le verset dit « un vœu selon ton évaluation de personnes », et rapproche ainsi le vœu de valeur de l'évaluation. Elle cite aussi Rabbi Yossé fils de Rabbi Yehouda, pour qui même « la moitié de mon évaluation » oblige à l'évaluation entière, par décret, de peur qu'on ne confonde avec « l'évaluation de ma moitié ».</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Formule</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Il donne</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La moitié de mon évaluation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La moitié de son évaluation</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'évaluation de la moitié de moi</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'évaluation de tout son être</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La moitié de mon estimation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La moitié de son estimation</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'estimation de la moitié de moi</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'estimation de tout son être</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Vœu</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Ce qu'il donne</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« La moitié de mon évaluation »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La moitié du barème (R. Yossé b. R. Yehouda : le barème entier, par décret)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« L'évaluation de ma moitié »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le barème entier (la vie en dépend)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« La moitié de ma valeur »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La moitié de sa valeur</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« La valeur de ma moitié »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sa valeur entière</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (20a) rapporte la baraïta de Rabbi Yossi fils de Rabbi Yehouda, selon laquelle celui qui dit « la moitié de mon évaluation » est frappé et doit donner son évaluation entière ; Rav Pappa comprend que la peine est qu'il donne le tout, par décret rabbinique pour éviter la confusion avec « l'évaluation de la moitié de moi ». Elle déduit l'estimation par analogie de « neder » et « erkekha » (Lévitique 27:2).</p></div>
+  <div class="explication-bloc"><p>Rachi rattache « l'évaluation de ma moitié » à « l'évaluation de ma tête » et « de mon foie » : la moitié du corps est une chose dont la vie dépend. Pour la valeur, il rappelle que la Guemara a déjà rapproché la valeur de l'évaluation au chapitre 4 (18a). La Guemara ajoute que « voici la règle » inclut la jambe à partir du genou et au-dessus, car on meurt de son amputation.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La formulation précise d'un engagement détermine son sens : une règle importante du vœu. Voir <a href='../choulhan-aroukh/yd_228.html'>Yoré Dé'a 228</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les vœux au Temple ne s'appliquent pas aujourd'hui ; mais la michna illustre un principe général des vœux : l'objet exact de l'engagement dépend de la formulation. Voir la michna <a href="michna_Mishnah_Arakhin.5.2.html">5:2</a> et le <a href="guemara_Arakhin.20.html">daf 20</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

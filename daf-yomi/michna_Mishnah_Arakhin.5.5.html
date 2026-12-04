@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 5 · Daf 20b</h1>
     <p>Chapitre 5, Michna 5</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.5.5.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.20.html">Guemara du daf 20 →</a></div>
   </div>
 </header>
 
@@ -141,49 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>שׁוֹר זֶה עוֹלָה, בַּיִת זֶה קָרְבָּן, מֵת הַשּׁוֹר וְנָפַל הַבַּיִת, אֵינוֹ חַיָּב לְשַׁלֵּם. דְּמֵי שׁוֹר זֶה עָלָי עוֹלָה, אוֹ דְּמֵי בַיִת זֶה עָלָי קָרְבָּן, מֵת הַשּׁוֹר וְנָפַל הַבַּיִת, חַיָּב לְשַׁלֵּם: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (5:5, 20b).</b> Celui qui dit « ce taureau est consacré en holocauste » ou « cette maison est consacrée », et que le taureau meurt ou que la maison s'effondre, est exempt. Mais celui qui dit « à moi de donner ce taureau en holocauste » ou « cette maison en offrande », si le taureau meurt ou la maison s'effondre, doit en payer la valeur.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>In the case of one who says: <b>This bull</b> is consecrated as <b>a burnt offering, or: This house</b> is consecrated as <b>an offering, and the bull died or the house collapsed,</b> he <b>is exempt from paying</b> his commitment. But in the case of one who says: It is incumbent <b>upon me</b> to give <b>this bull as a burnt offering, or:</b> It is incumbent <b>upon me</b> to give <b>this house</b> as <b>an offering,</b> if <b>the bull died or the house collapsed,</b> he is <b>obligated to pay</b> its value.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>שׁוֹר זֶה עוֹלָה, בַּיִת זֶה קָרְבָּן, מֵת הַשּׁוֹר וְנָפַל הַבַּיִת, אֵינוֹ חַיָּב לְשַׁלֵּם. דְּמֵי שׁוֹר זֶה עָלָי עוֹלָה, אוֹ דְּמֵי בַיִת זֶה עָלָי קָרְבָּן, מֵת הַשּׁוֹר וְנָפַל הַבַּיִת, חַיָּב לְשַׁלֵּם: 
+</p></div><div class="heb-s"><p>שור זה עולה, בית זה קרבן, מת השור ונפל הבית, אינו חיב לשלם. דמי שור זה עלי עולה, או דמי בית זה עלי קרבן, מת השור ונפל הבית, חיב לשלם: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (5:5, 20b).</b> « Ce taureau est un holocauste » ou « cette maison est une offrande », et le taureau est mort ou la maison est tombée : il est exempt. « Ce taureau est sur moi en holocauste » ou « cette maison est sur moi en offrande », et le taureau est mort ou la maison est tombée : il paie.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna oppose la <b>consécration directe</b> (« cet animal est consacré ») à l'<b>engagement de donner</b> (« à moi de donner »). Dans le premier cas, l'objet est déjà au Temple et la perte est celle du Temple ; dans le second, c'est une dette personnelle.</p>
+  <div class="explication-bloc"><p>Deux formulations s'opposent. « Ce taureau est un holocauste » consacre un <b>objet précis</b> (ce qu'on appelle une nedava) : si l'objet disparaît, l'engagement disparaît avec lui. « Sur moi » crée une <b>obligation personnelle</b> : l'objet disparaît, mais l'obligation reste, et il doit payer.</p><p>La Guemara (20b) limite la michna : selon Rabbi 'Hiya bar Rav, on ne l'a enseignée que s'il a dit « la valeur de ce taureau sur moi » ; s'il a dit « ce taureau sur moi », le mot « ce » montre qu'il visait ce taureau-là, et « sur moi » signifie seulement qu'il se charge de l'amener. Une baraïta semble dire le contraire ; la Guemara répond qu'elle parle aussi de « la valeur », et distingue deux cas : « que le taureau soit consacré pour sa valeur » (le taureau est consacré, il en répond) et « quand il sera vendu, que l'argent soit consacré » (le taureau reste profane ; il ne répond que de l'argent, une fois la vente faite). Ce second cas suppose qu'on puisse consacrer ce qui n'existe pas encore, selon Rabbi Méir.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Formule</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Si l'objet périt</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Ce taureau est consacré en holocauste</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Exempt</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">À moi de donner ce taureau en holocauste</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Il doit payer sa valeur</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Formulation</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Le taureau meurt</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Ce taureau est un holocauste »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Exempt (l'objet seul était consacré)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« La valeur de ce taureau sur moi » (michna, selon R. 'Hiya bar Rav)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Il paie</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Ce taureau sur moi » (R. 'Hiya bar Rav)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Exempt : il s'est seulement chargé de l'amener</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>Rabbi 'Hiyya bar Rav (20b) : la michna parle de celui qui dit « la valeur de ce taureau » ; s'il dit simplement « ce taureau », il est exempt de sa perte. Objection de la Tosefta : la baraïta reste dans les termes. La Guemara explique la différence par la formule « qu'il soit consacré à sa valeur » et se demande si l'on peut consacrer ce qui n'existe pas encore (Rabbi Méir l'admet). Elle compare avec le cas de la maison louée et atteinte de lèpre.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que « cette maison est une offrande » vise l'entretien du Temple, et que la maison est tombée avant que le trésorier n'en prenne possession. Pour « sur moi », il précise : il doit se donner de la peine jusqu'à ce que le taureau soit offert. Les Tossafot discutent la baraïta et la version des manuscrits.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La différence entre « ceci est consacré » (<i>haré zo</i>) et « à moi de donner » (<i>aleï</i>) est fondamentale dans les lois du vœu et de la consécration. Voir <a href='../choulhan-aroukh/yd_228.html'>Yoré Dé'a 228</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>La différence entre « ceci est » (consécration d'un objet, nedava) et « sur moi » (obligation personnelle, néder) est fondamentale dans les lois des vœux et des offrandes. Voir le <a href="guemara_Arakhin.20.html">daf 20</a> et le <a href="guemara_Arakhin.21.html">daf 21</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
