@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 5 · Daf 15a</h1>
     <p>Chapitre 3, Michna 5</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.3.5.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.15.html">Guemara du daf 15 →</a></div>
   </div>
 </header>
 
@@ -141,49 +183,43 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>בַּמּוֹצִיא שֵׁם רָע לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁהוֹצִיא שֵׁם רַע עַל הַגְּדוֹלָה שֶׁבַּכְּהֻנָּה וְעַל הַקְּטַנָּה שֶׁבְּיִשְׂרָאֵל, נוֹתֵן מֵאָה סֶלַע. נִמְצָא הָאוֹמֵר בְּפִיו יָתֵר מִן הָעוֹשֶׂה מַעֲשֶׂה. שֶׁכֵּן מָצִינוּ, שֶׁלֹּא נֶחְתַּם גְּזַר דִּין עַל אֲבוֹתֵינוּ בַמִּדְבָּר אֶלָּא עַל לָשׁוֹן הָרַע, שֶׁנֶּאֱמַר (במדבר יד), וַיְנַסּוּ אֹתִי זֶה עֶשֶׂר פְּעָמִים וְלֹא שָׁמְעוּ בְּקוֹלִי: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (3:5, 15a).</b> Il y a des cas de souplesse et de rigueur pour celui qui diffame sa fiancée. Qu'il ait diffamé la jeune fille la plus noble parmi les prêtres ou la plus humble des Israélites, il donne cent <i>sela</i> d'amende (Deutéronome 22:19). D'après la mesure de ces amendes, on voit que celui qui parle avec sa bouche est plus grave que celui qui agit, et on le prouve par la génération du désert, dont le sort fut scellé à cause de la médisance des explorateurs.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>There are <i>halakhot</i> <b>with regard to a defamer,</b> who falsely claims that his bride was not a virgin, <b>that are lenient and</b> others <b>that are stringent. How so? Both</b> one <b>who defamed</b> a young woman who is the most <b>prominent in the priesthood and</b> one who defamed a young woman who is the <b>lowliest among the Israelites gives</b> payment of <b>one hundred <i>sela</i>,</b> the fine stated in the Torah (Deuteronomy 22:19). Based on the relative scope of the fines, with the defamer paying twice the sum of the rapist and the seducer, it <b>is apparent</b> that <b>one who utters</b> malicious speech <b>with his mouth</b> is <b>a more severe</b> transgressor <b>than one who performs an action.</b> And this is corroborated, <b>as we found that the sentence imposed on our ancestors in the wilderness was sealed only due to the malicious speech</b> disseminated by the spies, <b>as it is stated</b> at that time: “All those men that have seen My glory, and My signs, which I wrought in Egypt and in the wilderness, <b>yet they have tried Me these ten times</b> and have not listened to My voice” (Numbers 14:22).</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>בַּמּוֹצִיא שֵׁם רָע לְהָקֵל וּלְהַחֲמִיר. כֵּיצַד. אֶחָד שֶׁהוֹצִיא שֵׁם רַע עַל הַגְּדוֹלָה שֶׁבַּכְּהֻנָּה וְעַל הַקְּטַנָּה שֶׁבְּיִשְׂרָאֵל, נוֹתֵן מֵאָה סֶלַע. נִמְצָא הָאוֹמֵר בְּפִיו יָתֵר מִן הָעוֹשֶׂה מַעֲשֶׂה. שֶׁכֵּן מָצִינוּ, שֶׁלֹּא נֶחְתַּם גְּזַר דִּין עַל אֲבוֹתֵינוּ בַמִּדְבָּר אֶלָּא עַל לָשׁוֹן הָרַע, שֶׁנֶּאֱמַר (במדבר יד), וַיְנַסּוּ אֹתִי זֶה עֶשֶׂר פְּעָמִים וְלֹא שָׁמְעוּ בְּקוֹלִי: 
+</p></div><div class="heb-s"><p>במוציא שם רע להקל ולהחמיר. כיצד. אחד שהוציא שם רע על הגדולה שבכהנה ועל הקטנה שבישראל, נותן מאה סלע. נמצא האומר בפיו יתר מן העושה מעשה. שכן מצינו, שלא נחתם גזר דין על אבותינו במדבר אלא על לשון הרע, שנאמר (במדבר יד), וינסו אתי זה עשר פעמים ולא שמעו בקולי: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (3:5, 15a).</b> Dans le diffamateur, pour alléger et pour aggraver : comment ? Celui qui a diffamé la plus noble des filles de cohanim ou la plus humble d'Israël donne cent sela. Il se trouve que celui qui parle de sa bouche est plus [sévèrement traité] que celui qui commet un acte ; car nous trouvons que la sentence contre nos pères dans le désert ne fut scellée qu'à cause de la médisance, ainsi qu'il est dit : « ils M'ont éprouvé ces dix fois, et n'ont pas écouté Ma voix » (Nombres 14:22).</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna termine la série des cas de souplesse et de rigueur par le <b>diffamateur</b> (<i>motsi chem ra</i>), qui paie cent <i>sela</i>, le double du violeur. Elle en déduit que la <b>médisance</b> est plus grave que l'acte, et rappelle le péché des explorateurs.</p>
+  <div class="explication-bloc"><p>Le <b>diffamateur</b> (motsi chem ra) est le mari qui accuse faussement sa jeune épouse de n'avoir pas été vierge lors du mariage. La Torah (Deutéronome 22:19) lui impose une amende de <b>cent sela</b>, quelle que soit la jeune femme, de la plus noble à la plus humble : c'est le dernier des cas où une somme fixe peut alléger ou aggraver.</p><p>La michna en tire une leçon morale : le violeur ou le séducteur, qui a commis un acte, paie cinquante sela, alors que celui qui n'a fait que parler en paie cent. La <b>parole mauvaise</b> est donc plus grave que l'acte, et l'histoire le confirme : malgré les dix épreuves que les Hébreux infligèrent à Dieu dans le désert, la sentence qui leur interdit d'entrer dans le pays ne fut scellée qu'après le rapport calomnieux des explorateurs.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Personne</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Amende</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Violeur / séducteur</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sela</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Diffamateur</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">100 sela</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Fautif</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Amende fixe</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Nature de la faute</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Violeur, séducteur</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cinquante sela</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Un acte</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Diffamateur</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cent sela</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Une parole</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (15a) demande comment on prouve que la médisance est plus grave : peut-être le diffamateur paie plus parce qu'il met la vie de sa femme en danger. Rava : le verset dit « parce qu'il a diffamé », c'est-à-dire à cause de la parole. Elle cherche ensuite à prouver que la génération du désert fut condamnée pour la médisance des explorateurs : Reich Lakich lit « ces dix fois » (Nombres 14:22), Rabbi Elazar ben Perata souligne la gravité de médire du bois et des pierres du pays.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que la sentence scellée est l'interdiction d'entrer dans le pays, et que le mot « ces » (zeh) dans « ces dix fois » montre que la condamnation a été scellée à cause de cet épisode-là. La Guemara (15a) établit par le verset « parce qu'il a fait sortir un mauvais nom » que l'amende sanctionne la parole elle-même, et non le risque de mort qu'elle faisait courir à l'épouse.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La michna fonde la gravité de la médisance (<i>lachon hara</i>), interdite par la Torah. Voir <a href='guemara_Arakhin.16.html'>Arakhin 16</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>L'amende du diffamateur n'est pas perçue aujourd'hui, mais l'interdit de la médisance (lachon hara) reste en vigueur dans toute sa gravité, comme le développe la Guemara des <a href="guemara_Arakhin.15.html">daf 15</a> et <a href="guemara_Arakhin.16.html">daf 16</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
