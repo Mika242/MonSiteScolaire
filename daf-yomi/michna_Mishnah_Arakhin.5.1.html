@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 1 · Daf 19a</h1>
     <p>Chapitre 5, Michna 1</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.5.1.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.19.html">Guemara du daf 19 →</a></div>
   </div>
 </header>
 
@@ -141,50 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>הָאוֹמֵר, מִשְׁקָלִי עָלָי, נוֹתֵן מִשְׁקָלוֹ. אִם כֶּסֶף, כֶּסֶף. אִם זָהָב, זָהָב. מַעֲשֶׂה בְּאִמָּהּ שֶׁל יִרְמַטְיָה שֶׁאָמְרָה, מִשְׁקַל בִּתִּי עָלָי, וְעָלְתָה לִירוּשָׁלַיִם, וּשְׁקָלוּהָ וְנָתְנָה מִשְׁקָלָהּ זָהָב. מִשְׁקַל יָדִי עָלָי, רַבִּי יְהוּדָה אוֹמֵר, מְמַלֵּא חָבִית מַיִם וּמַכְנִיסָהּ עַד מַרְפֵּקוֹ, וְשׁוֹקֵל בְּשַׂר חֲמוֹר וְגִידִין וַעֲצָמוֹת וְנוֹתֵן לְתוֹכָהּ עַד שֶׁתִּתְמַלֵּא. אָמַר רַבִּי יוֹסֵי, וְכִי הֵיאַךְ אֶפְשָׁר לְכַוֵּן בָּשָׂר כְּנֶגֶד בָּשָׂר וַעֲצָמוֹת כְּנֶגֶד עֲצָמוֹת. אֶלָּא שָׁמִין אֶת הַיָּד כַּמָּה הִיא רְאוּיָה לִשְׁקֹל: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (5:1, 19a).</b> Celui qui dit « à moi de donner mon poids » donne son poids au trésor du Temple : s'il a précisé argent, il donne de l'argent ; s'il a précisé or, il donne de l'or. Il y eut un cas : la mère de Yirmatya dit « à moi le poids de ma fille » ; elle monta à Jérusalem et donna le poids de sa fille en or. Celui qui dit « à moi le poids de mon avant-bras » : Rabbi Yehouda dit qu'il remplit un tonneau d'eau et y plonge son bras jusqu'au coude, puis pèse de la chair d'âne, des os et des tendons qu'il y met jusqu'à ce que l'eau monte au niveau. Rabbi Yossi : le déplacement se fait au volume et non au poids ; le tribunal estime combien pèse le bras.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>One who says:</b> It is incumbent <b>upon me</b> to donate <b>my weight, gives his weight</b> to the Temple treasury; <b>if</b> he specified <b>silver</b> he donates <b>silver, and if</b> he specified <b>gold</b> he donates <b>gold.</b> There was <b>an incident involving the mother of Yirmatya, who said:</b> It is incumbent <b>upon me</b> to donate the <b>weight of my daughter, and she ascended to Jerusalem and paid her</b> daughter’s <b>weight</b> in <b>gold</b> to the Temple treasury. In the case of one who says: It is incumbent <b>upon me</b> to donate the <b>weight of my forearm,</b> how does he ascertain the weight of his forearm? <b>Rabbi Yehuda says: He fills a barrel</b> with <b>water and inserts</b> his arm <b>up to his elbow</b> into the water. <b>And</b> in order to measure the displacement, <b>he weighs donkey flesh, and bones, and sinews and places</b> it <b>into</b> the barrel <b>until it fills,</b> and the water level reaches the top of the barrel. He then donates the weight of the meat and the bones to the Temple treasury. <b>Rabbi Yosei said:</b> Displacement is according to volume not according to weight, <b>and how then is it possible to match</b> the amount of the donkey <b>flesh with the flesh</b> of a person <b>and</b> the volume of the donkey’s <b>bones with</b> his <b>bones? Rather,</b> the court <b>appraises how much the forearm is likely to weigh.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>הָאוֹמֵר, מִשְׁקָלִי עָלָי, נוֹתֵן מִשְׁקָלוֹ. אִם כֶּסֶף, כֶּסֶף. אִם זָהָב, זָהָב. מַעֲשֶׂה בְּאִמָּהּ שֶׁל יִרְמַטְיָה שֶׁאָמְרָה, מִשְׁקַל בִּתִּי עָלָי, וְעָלְתָה לִירוּשָׁלַיִם, וּשְׁקָלוּהָ וְנָתְנָה מִשְׁקָלָהּ זָהָב. מִשְׁקַל יָדִי עָלָי, רַבִּי יְהוּדָה אוֹמֵר, מְמַלֵּא חָבִית מַיִם וּמַכְנִיסָהּ עַד מַרְפֵּקוֹ, וְשׁוֹקֵל בְּשַׂר חֲמוֹר וְגִידִין וַעֲצָמוֹת וְנוֹתֵן לְתוֹכָהּ עַד שֶׁתִּתְמַלֵּא. אָמַר רַבִּי יוֹסֵי, וְכִי הֵיאַךְ אֶפְשָׁר לְכַוֵּן בָּשָׂר כְּנֶגֶד בָּשָׂר וַעֲצָמוֹת כְּנֶגֶד עֲצָמוֹת. אֶלָּא שָׁמִין אֶת הַיָּד כַּמָּה הִיא רְאוּיָה לִשְׁקֹל: 
+</p></div><div class="heb-s"><p>האומר, משקלי עלי, נותן משקלו. אם כסף, כסף. אם זהב, זהב. מעשה באמה של ירמטיה שאמרה, משקל בתי עלי, ועלתה לירושלים, ושקלוה ונתנה משקלה זהב. משקל ידי עלי, רבי יהודה אומר, ממלא חבית מים ומכניסה עד מרפקו, ושוקל בשר חמור וגידין ועצמות ונותן לתוכה עד שתתמלא. אמר רבי יוסי, וכי היאך אפשר לכון בשר כנגד בשר ועצמות כנגד עצמות. אלא שמין את היד כמה היא ראויה לשקל: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (5:1, 19a).</b> Celui qui dit « mon poids sur moi » donne son poids : si [il a dit] argent, de l'argent ; si or, de l'or. Il arriva que la mère de Yirmatya dit « le poids de ma fille sur moi » ; elle monta à Jérusalem, on la pesa, et elle donna son poids en or. « Le poids de ma main sur moi » : Rabbi Yehouda dit : il remplit un tonneau d'eau, y plonge [la main] jusqu'au coude, puis pèse de la viande d'âne, des tendons et des os, qu'il met dedans jusqu'à ce qu'il soit plein. Rabbi Yossé dit : comment est-il possible de faire correspondre la chair à la chair et les os aux os ? On estime plutôt combien la main doit peser.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna ouvre le chapitre 5 par les <b>vœux de poids</b> : celui qui s'engage à donner son poids (ou celui d'un autre) en argent ou en or. Elle donne l'histoire de la mère de Yirmatya et la méthode pour estimer le poids d'un membre.</p>
+  <div class="explication-bloc"><p>Le chapitre 5 (« Ha'omer michkali ») traite des vœux portant sur le <b>poids</b>, la <b>taille</b> ou la <b>valeur</b> d'une personne ou d'un membre. Celui qui promet « son poids » donne son poids dans le métal qu'il a précisé. La Guemara (19a) en déduit que, s'il n'a rien précisé, il peut s'acquitter avec n'importe quelle marchandise qui se vend au poids dans son lieu (de la poix, voire des oignons) ; mais une personne riche et importante doit tenir compte de son rang, comme la mère de Yirmatya qui donna le poids de sa fille en or.</p><p>Pour le poids d'un membre, Rabbi Yehouda propose une méthode par déplacement d'eau : on plonge le bras jusqu'au coude dans un tonneau plein, puis on remet de la viande d'âne (de densité semblable à la chair humaine, selon Ézéchiel 23:20), des tendons et des os jusqu'à rétablir le niveau, et l'on pèse cela. Rabbi Yossé objecte que le déplacement dépend du volume, et qu'on ne peut reproduire la proportion de chair et d'os : on estime directement le poids.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
 <tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Vœu</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Règle</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Poids sans précision</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon le statut de celui qui s'engage ; la mère de Yirmatya donna de l'or</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Poids en argent ou en or</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Selon ce qu'il a précisé</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Poids de l'avant-bras</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Yehouda : par déplacement d'eau ; Rabbi Yossi : estimation par le tribunal</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Mon poids, en argent » ou « en or »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Son poids dans ce métal</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Mon poids », sans précision</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Toute marchandise vendue au poids (sauf pour une personne importante)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Le poids de ma main »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Yehouda : par déplacement d'eau ; Rabbi Yossé : par estimation</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (19a) se demande pourquoi la michna dit « argent ou or » alors que c'est évident : elle comprend que la michna enseigne que celui qui a précisé donne selon sa précision, et que sinon on suit son rang (la mère de Yirmatya, très riche, donna de l'or). Rahava et Rav Pappa précisent que dans un lieu où l'on pèse la poix ou les oignons, on peut s'acquitter de son poids par de la poix ou des oignons. Rav Yehouda : celui qui dit « ma hauteur » donne une barre rigide ; « toute ma hauteur », une barre souple suffit.</p></div>
+  <div class="explication-bloc"><p>Rachi précise que Yirmatya est le nom de la fille, et que le bras est plongé jusqu'au coude, car c'est jusque-là que l'on appelle « main » dans le langage courant. La Guemara (19a-b) distingue le sens de « main » et de « pied » dans la Torah (jusqu'au poignet, jusqu'à la cheville) et dans les vœux, où l'on suit le langage des gens.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Les vœux de poids ne sont plus pratiqués, mais on s'en inspire pour les vœux de charité : on suit l'usage courant du lieu et le sens usuel des mots. Voir <a href='guemara_Arakhin.17.html'>Arakhin 17</a> pour la capacité financière. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les vœux au Temple ne s'appliquent pas aujourd'hui ; mais le principe selon lequel un vœu s'interprète d'après le langage courant reste fondamental dans les lois des vœux (Yoré Dé'a 217). Voir le <a href="guemara_Arakhin.19.html">daf 19</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
