@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 3 · Daf 10a</h1>
     <p>Chapitre 2, Michna 3</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.2.3.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.10.html">Guemara du daf 10 →</a></div>
   </div>
 </header>
 
@@ -141,45 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֵין פּוֹחֲתִין מֵעֶשְׂרִים וְאַחַת תְּקִיעוֹת בַּמִּקְדָּשׁ וְלֹא מוֹסִיפִין עַל אַרְבָּעִים וּשְׁמֹנֶה. אֵין פּוֹחֲתִין מִשְּׁנֵי נְבָלִין וְלֹא מוֹסִיפִין עַל שִׁשָּׁה. אֵין פּוֹחֲתִין מִשְּׁנֵי חֲלִילִין וְלֹא מוֹסִיפִין עַל שְׁנֵים עָשָׂר. וּבִשְׁנֵים עָשָׂר יוֹם בַּשָּׁנָה הֶחָלִיל מַכֶּה לִפְנֵי הַמִּזְבֵּחַ. בִּשְׁחִיטַת פֶּסַח רִאשׁוֹן, וּבִשְׁחִיטַת פֶּסַח שֵׁנִי, וּבְיוֹם טוֹב רִאשׁוֹן שֶׁל פֶּסַח, וּבְיוֹם טוֹב שֶׁל עֲצֶרֶת, וּבִשְׁמוֹנַת יְמֵי הֶחָג, וְלֹא הָיָה מַכֶּה בְּאַבּוּב שֶׁל נְחשֶׁת אֶלָּא בְּאַבּוּב שֶׁל קָנֶה, מִפְּנֵי שֶׁקּוֹלוֹ עָרֵב. וְלֹא הָיָה מַחֲלִיק אֶלָּא בְאַבּוּב יְחִידִי, מִפְּנֵי שֶׁהוּא מַחֲלִיק יָפֶה: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (2:3, 10a).</b> On ne sonne pas moins de vingt et un coups de trompette par jour au Temple, ni plus de quarante-huit. On ne joue pas de moins de deux lyres, ni de plus de six ; de moins de deux flûtes, ni de plus de douze. Il y a douze jours par an où la flûte accompagne devant l'autel. On ne joue pas avec une flûte de cuivre mais de roseau, car son son est plus agréable. On ne clôt le jeu qu'avec une seule flûte, car elle le fait plus doucement.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>No fewer than twenty-one</b> trumpet <b>blasts are</b> sounded daily <b>in the Temple,</b> as each day three blasts were sounded for the opening of the gates in the morning, nine for the daily morning offering, and nine for the daily afternoon offering, totaling twenty-one. <b>And no more than forty-eight are</b> ever sounded on a single day. This would occur on the Friday of <i>Sukkot</i>, when they would sound an additional twelve blasts during the ritual of drawing the water for the water libation; nine for the additional offerings; three to signal the population to cease their work before Shabbat; and three more to mark the beginning of Shabbat. When accompanying their song with instruments, the Levites <b>do not use fewer than two lyres and do not use more than six.</b> When flutes are played, <b>they do not use fewer than two flutes and do not use more than twelve. And</b> there are <b>twelve days during the year when the flute plays before the altar: At</b> the time of <b>the slaughter of the first Paschal offering,</b> on the fourteenth of Nisan; <b>and at</b> the time of <b>the slaughter of the second Paschal offering,</b> on the fourteenth of Iyyar; <b>and on the first festival</b> day <b>of Passover; and on the festival of <i>Shavuot</i>; and on</b> all <b>eight days of the festival of <i>Sukkot</i>. And one would not play with a copper flute; rather, one would play with a flute of reed, because its sound is</b> more <b>pleasant. And one would conclude</b> the music <b>only with a single flute, because it concludes</b> the music <b>nicely.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֵין פּוֹחֲתִין מֵעֶשְׂרִים וְאַחַת תְּקִיעוֹת בַּמִּקְדָּשׁ וְלֹא מוֹסִיפִין עַל אַרְבָּעִים וּשְׁמֹנֶה. אֵין פּוֹחֲתִין מִשְּׁנֵי נְבָלִין וְלֹא מוֹסִיפִין עַל שִׁשָּׁה. אֵין פּוֹחֲתִין מִשְּׁנֵי חֲלִילִין וְלֹא מוֹסִיפִין עַל שְׁנֵים עָשָׂר. וּבִשְׁנֵים עָשָׂר יוֹם בַּשָּׁנָה הֶחָלִיל מַכֶּה לִפְנֵי הַמִּזְבֵּחַ. בִּשְׁחִיטַת פֶּסַח רִאשׁוֹן, וּבִשְׁחִיטַת פֶּסַח שֵׁנִי, וּבְיוֹם טוֹב רִאשׁוֹן שֶׁל פֶּסַח, וּבְיוֹם טוֹב שֶׁל עֲצֶרֶת, וּבִשְׁמוֹנַת יְמֵי הֶחָג, וְלֹא הָיָה מַכֶּה בְּאַבּוּב שֶׁל נְחשֶׁת אֶלָּא בְּאַבּוּב שֶׁל קָנֶה, מִפְּנֵי שֶׁקּוֹלוֹ עָרֵב. וְלֹא הָיָה מַחֲלִיק אֶלָּא בְאַבּוּב יְחִידִי, מִפְּנֵי שֶׁהוּא מַחֲלִיק יָפֶה: 
+</p></div><div class="heb-s"><p>אין פוחתין מעשרים ואחת תקיעות במקדש ולא מוסיפין על ארבעים ושמנה. אין פוחתין משני נבלין ולא מוסיפין על ששה. אין פוחתין משני חלילין ולא מוסיפין על שנים עשר. ובשנים עשר יום בשנה החליל מכה לפני המזבח. בשחיטת פסח ראשון, ובשחיטת פסח שני, וביום טוב ראשון של פסח, וביום טוב של עצרת, ובשמונת ימי החג, ולא היה מכה באבוב של נחשת אלא באבוב של קנה, מפני שקולו ערב. ולא היה מחליק אלא באבוב יחידי, מפני שהוא מחליק יפה: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (2:3, 10a).</b> On ne sonne pas moins de vingt et une sonneries (de trompette) au Temple, ni plus de quarante-huit. On n'emploie pas moins de deux harpes (nevel), ni plus de six ; pas moins de deux flûtes, ni plus de douze. Douze jours dans l'année, la flûte joue devant l'autel : à l'abattage du premier sacrifice pascal, à l'abattage du second sacrifice pascal, au premier jour de fête de Pessa'h, au jour de fête de Chavouot et aux huit jours de Soukkot. On ne jouait pas avec un chalumeau (abouv) de cuivre, mais avec un chalumeau de roseau, parce que son son est agréable ; et l'on ne terminait (la mélodie) qu'avec un chalumeau seul, parce qu'il termine joliment.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna décrit la <b>musique du Temple</b> avec ses minimums et maximums : trompettes, lyres, flûtes. Elle donne le décompte de vingt et un et de quarante-huit coups et énumère les douze jours de flûte. Elle se termine par la règle de la flûte unique qui clôt le jeu.</p>
-<table style="width:100%; border-collapse:collapse; margin:12px 0;"><tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Instrument</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trompettes (par jour)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">21 coups</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">48 coups</td></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Lyres</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">6</td></tr><tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Flûtes</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">12</td></tr></table></div>
+  <div class="explication-bloc"><p>La michna décrit la <b>musique du Temple</b>. Les trompettes des cohanim sonnaient au moins vingt et une fois par jour (trois à l'ouverture des portes, neuf au sacrifice perpétuel du matin, neuf à celui de l'après-midi) et au plus quarante-huit (un vendredi de Soukkot, avec les sonneries du puisage de l'eau, du sacrifice additionnel et de l'entrée du Chabbat). Les Lévites chantaient accompagnés de harpes (deux à six) et de flûtes (deux à douze).</p><p>La flûte ne jouait que douze jours par an, ceux où l'on dit le Hallel complet avec un sacrifice : l'abattage des deux sacrifices pascals, le premier jour de Pessa'h, Chavouot et les huit jours de Soukkot. On préférait un chalumeau de roseau, au son plus doux que le cuivre, et la mélodie s'achevait sur une seule flûte, qui prolongeait la dernière note.</p>
+<table style="width:100%; border-collapse:collapse; margin:12px 0;">
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Élément</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sonneries de trompette par jour</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">21</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">48</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Harpes</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">6</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Flûtes</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">2</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">12</td></tr>
+</table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>Les <b>vingt et un coups</b> sont trois à l'ouverture des portes, neuf pour le sacrifice perpétuel du matin et neuf pour celui de l'après-midi. Les <b>quarante-huit coups</b> arrivent le vendredi de Souccot : douze à la cérémonie de l'eau, neuf pour les sacrifices supplémentaires, trois pour faire cesser le travail avant le chabbat et trois pour marquer son entrée. Les <b>douze jours de flûte</b> sont : le 14 nissan (premier Pessa'h), le 14 iyar (second Pessa'h), le premier jour de Pessa'h, Chavouot, et les huit jours de Souccot.</p></div>
+  <div class="explication-bloc"><p>Rachi renvoie au traité Soukka (53b) pour le décompte des sonneries, et explique que le joueur bouchait les trous de la flûte du doigt pour adoucir le son ; la dernière note était tenue par une seule flûte après que l'autre s'était tue. Selon la Guemara (10a), Rabbi Yehouda compte autrement (de sept à seize), car il tient « tekia-terou'a-tekia » pour une seule sonnerie.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Dans le Temple, la musique accompagne le service. Aujourd'hui, on peut s'appuyer sur ces chiffres pour l'étude du Temple et de la musique liturgique. Le Hallel de ces jours est dit en plus de la musique. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Le Hallel complet se dit les jours énumérés par la Guemara (10a-b) ; voir <a href="../choulhan-aroukh/oh_422.html">Orah 'Haïm 422</a> et <a href="../choulhan-aroukh/oh_488.html">Orah 'Haïm 488</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

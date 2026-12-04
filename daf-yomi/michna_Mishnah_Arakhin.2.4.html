@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 4 · Daf 10a</h1>
     <p>Chapitre 2, Michna 4</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.2.4.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.10.html">Guemara du daf 10 →</a></div>
   </div>
 </header>
 
@@ -141,43 +183,42 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>וְעַבְדֵי הַכֹּהֲנִים הָיוּ, דִּבְרֵי רַבִּי מֵאִיר. רַבִּי יוֹסֵי אוֹמֵר, מִשְׁפְּחוֹת בֵּית הַפְּגָרִים וּבֵית צְפָרְיָא וּמֵאֶמָּאוֹם הָיוּ מַשִּׂיאִין לַכְּהֻנָּה. רַבִּי חֲנַנְיָא בֶּן אַנְטִיגְנוֹס אוֹמֵר, לְוִיִּם הָיוּ:</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (2:4, 10a).</b> Les chantres du Temple étaient des esclaves de prêtres, selon Rabbi Méir. Rabbi Yossi dit : c'étaient des Israélites des familles de Beit Pegarim, de Beit Tsippariya et d'Emmaüs, qui mariaient leurs filles à des prêtres. Rabbi 'Hanina ben Antigonos dit : c'étaient des Lévites.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>The Temple musicians <b>were slaves of priests;</b> this is <b>the statement of Rabbi Meir. Rabbi Yosei says:</b> The musicians were not slaves, but Israelites from <b>the family of the house of Pegarim and the family of the house of Tzippara from</b> the city of <b>Emaum,</b> and their lineage was sufficiently pure that <b>they would marry</b> their daughters <b>to</b> members of <b>the priesthood. Rabbi Ḥanina ben Antigonus says: They were Levites.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>וְעַבְדֵי הַכֹּהֲנִים הָיוּ, דִּבְרֵי רַבִּי מֵאִיר. רַבִּי יוֹסֵי אוֹמֵר, מִשְׁפְּחוֹת בֵּית הַפְּגָרִים וּבֵית צְפָרְיָא וּמֵאֶמָּאוֹם הָיוּ מַשִּׂיאִין לַכְּהֻנָּה. רַבִּי חֲנַנְיָא בֶּן אַנְטִיגְנוֹס אוֹמֵר, לְוִיִּם הָיוּ:</p></div><div class="heb-s"><p>ועבדי הכהנים היו, דברי רבי מאיר. רבי יוסי אומר, משפחות בית הפגרים ובית צפריא ומאמאום היו משיאין לכהנה. רבי חנניא בן אנטיגנוס אומר, לוים היו:</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (2:4, 10a).</b> Et (les joueurs de flûte) étaient des esclaves de cohanim, selon Rabbi Meïr. Rabbi Yossé dit : (c'étaient) les familles de Beit haPegarim et de Beit Tsipparia, d'Emmaüs, qui mariaient (leurs filles) à des cohanim. Rabbi 'Hanina ben Antigonos dit : c'étaient des Lévites.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna conclut la série sur la musique du Temple par une question de <b>statut</b> : qui étaient les chantres et musiciens ? Trois avis s'affrontent : esclaves de prêtres (Rabbi Méir), Israélites de familles reconnues pour leur pureté (Rabbi Yossi), Lévites (Rabbi 'Hanina ben Antigonos).</p></div>
+  <div class="explication-bloc"><p>La michna se demande qui jouait de la flûte devant l'autel. Pour Rabbi Meïr, des esclaves appartenant aux cohanim : la flûte n'étant qu'un accompagnement, elle ne fait pas partie de l'essentiel du service et n'exige pas un Lévite. Pour Rabbi Yossé, des Israélites de familles connues (Beit haPegarim et Beit Tsipparia, de la ville d'Emmaüs), d'une généalogie assez pure pour que des cohanim épousent leurs filles. Pour Rabbi 'Hanina ben Antigonos, c'étaient des Lévites.</p><p>La Guemara (11a) rattache cette discussion à la question de savoir si l'essentiel du chant est vocal ou instrumental : si c'est la voix, les instrumentistes peuvent être des non-Lévites ; si c'est l'instrument, ils doivent être Lévites.</p>
+<table style="width:100%; border-collapse:collapse; margin:12px 0;">
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Avis</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Qui jouait de la flûte</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Meïr</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Des esclaves de cohanim</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Yossé</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Des Israélites de généalogie pure (Beit haPegarim, Beit Tsipparia d'Emmaüs)</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi 'Hanina ben Antigonos</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Des Lévites</td></tr>
+</table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (11a) comprend que les trois avis portent sur la possibilité d'<b>élever</b> les chantres de l'estrade à un statut présumé de pureté de filiation pour le mariage et la dîme. Pour Rabbi Méir, on ne les élève pas ; pour Rabbi 'Hanina, on les élève au statut de Lévites ; pour Rabbi Yossi, on les élève pour le mariage mais non pour la dîme.</p></div>
+  <div class="explication-bloc"><p>Rachi précise que « Beit haPegarim » et « Beit Tsipparia » sont des noms de familles et qu'Emmaüs est un nom de lieu ; « ils mariaient à des cohanim » signifie que les cohanim épousaient leurs filles, preuve d'une ascendance vérifiée. Les Tossafot rapportent les variantes « Pegarim » et « Pegaris ».</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La michna décrit le Temple et ne s'applique pas aujourd'hui telle quelle. Elle rappelle que le chant du Temple était confié aux Lévites, ce qui fonde l'ordre de leurs fonctions (voir <a href='guemara_Arakhin.11.html'>Arakhin 11</a>). Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>La discussion n'a pas d'application pratique aujourd'hui. Elle montre que celui qui participe au service du Temple, même pour un accompagnement, devait être de lignée connue. Voir le <a href="guemara_Arakhin.11.html">daf 11</a> pour la source du chant des Lévites.</p>
     
   </div>
 </div>
