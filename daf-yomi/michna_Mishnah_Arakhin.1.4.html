@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 4 · Daf 7a</h1>
     <p>Chapitre 1, Michna 4</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.1.4.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.7.html">Guemara du daf 7 →</a></div>
   </div>
 </header>
 
@@ -141,51 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>הָאִשָּׁה שֶׁהִיא יוֹצְאָה לֵהָרֵג, אֵין מַמְתִּינִין לָהּ עַד שֶׁתֵּלֵד. יָשְׁבָה עַל הַמַּשְׁבֵּר, מַמְתִּינִין לָהּ עַד שֶׁתֵּלֵד. הָאִשָּׁה שֶׁנֶּהֶרְגָה, נֶהֱנִין בִּשְׂעָרָהּ. בְּהֵמָה שֶׁנֶּהֶרְגָּה, אֲסוּרָה בַהֲנָיָה: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (1:4, 7a).</b> La femme enceinte qu'on mène à l'exécution : on n'attend pas qu'elle accouche, on l'exécute. Celle qui s'est assise sur le siège d'accouchement (<i>hamashber</i>) : on attend qu'elle accouche. La femme exécutée par le tribunal : on peut profiter de ses cheveux. L'animal exécuté par le tribunal : il est interdit d'en profiter.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>In the case of a pregnant <b>woman who is taken</b> by the court <b>to be executed,</b> the court <b>does not wait to</b> execute <b>her until she gives birth.</b> Rather, she is killed immediately. But with regard to <b>a woman</b> taken to be executed <b>who sat on the travailing chair [<i>hamashber</i>]</b> in the throes of labor, the court <b>waits to</b> execute <b>her until she gives birth.</b> In the case of <b>a woman who was killed</b> through court-imposed capital punishment, <b>one may derive benefit from her hair.</b> But in the case of <b>an animal that was killed</b> through court-imposed execution, e.g., for goring a person, <b>deriving benefit</b> from the animal <b>is prohibited.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>הָאִשָּׁה שֶׁהִיא יוֹצְאָה לֵהָרֵג, אֵין מַמְתִּינִין לָהּ עַד שֶׁתֵּלֵד. יָשְׁבָה עַל הַמַּשְׁבֵּר, מַמְתִּינִין לָהּ עַד שֶׁתֵּלֵד. הָאִשָּׁה שֶׁנֶּהֶרְגָה, נֶהֱנִין בִּשְׂעָרָהּ. בְּהֵמָה שֶׁנֶּהֶרְגָּה, אֲסוּרָה בַהֲנָיָה: 
+</p></div><div class="heb-s"><p>האשה שהיא יוצאה להרג, אין ממתינין לה עד שתלד. ישבה על המשבר, ממתינין לה עד שתלד. האשה שנהרגה, נהנין בשערה. בהמה שנהרגה, אסורה בהניה: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (1:4, 7a).</b> La femme qu'on emmène pour être exécutée, on n'attend pas qu'elle accouche ; si elle s'est assise sur la chaise d'accouchement, on attend qu'elle accouche. La femme qui a été exécutée, on peut tirer profit de ses cheveux ; l'animal qui a été mis à mort (par le tribunal), il est interdit d'en tirer profit.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna traite de <b>la femme enceinte condamnée</b> et de la différence entre la femme exécutée et l'animal exécuté. Elle contient trois enseignements : on n'attend pas la naissance sauf si l'accouchement a commencé ; les cheveux de la femme exécutée sont permis ; l'animal exécuté (par exemple le bœuf qui encorne, Exode 21) est interdit de jouissance.</p>
+  <div class="explication-bloc"><p>La michna traite de la femme enceinte condamnée à mort. Tant que l'enfant est dans son ventre, il est considéré comme une partie du corps de sa mère : on ne retarde pas l'exécution, qui l'emporte avec elle (la Guemara l'apprend de « ils mourront aussi tous les deux »). Mais si le travail a commencé (« assise sur la chaise d'accouchement »), l'enfant s'est détaché de sa place et devient un autre corps : on attend la naissance.</p><p>La seconde partie compare l'interdit de jouissance de la femme exécutée et celui de l'animal mis à mort par le tribunal (le bœuf qui a tué). On peut profiter des cheveux de la femme, alors que l'animal est entièrement interdit. La Guemara propose deux explications : Rav parle d'une perruque qu'elle a léguée à sa fille ; Rav Na'hman bar Its'hak explique que l'interdit de la femme vient de sa mort, qui ne touche pas les cheveux, tandis que l'interdit de l'animal vient du verdict, prononcé alors qu'il était vivant, et s'étend à tout son corps.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Règle</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Femme enceinte condamnée</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">On l'exécute sans attendre</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Femme assise sur le siège d'accouchement</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">On attend la naissance</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cheveux d'une femme exécutée</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Permis</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Animal exécuté</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Interdit d'en profiter</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Règle</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Raison</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Femme enceinte condamnée</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">On n'attend pas l'accouchement</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le fœtus fait partie de son corps</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Femme en travail</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">On attend l'accouchement</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'enfant détaché est un autre corps</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cheveux de la femme exécutée</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Permis</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sa mort l'interdit, et la mort ne touche pas les cheveux</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Animal mis à mort par le tribunal</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Interdit, même les poils</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le verdict l'interdit de son vivant</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p><b>Commentaire de la Guemara (7a).</b> On aurait pu penser qu'il fallait attendre à cause d'Exode 21:22 (le fœtus est comme la propriété du mari) ; la michna enseigne le contraire, car « tous les deux » (Deutéronome 22:22) inclut le fœtus. Quand l'enfant se détache pour sortir, il est un corps à part. Rav Yehouda au nom de Shmouel : on frappe la femme vers l'abdomen pour que le fœtus meure d'abord. Cheveux : Rav parle d'une perruque (« donnez mes cheveux à ma fille ») ; Rav Na'hman bar Yits'hak distingue : chez la femme, c'est sa mort qui interdit, chez l'animal, le jugement.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que l'enfant à naître est « un seul corps » avec sa mère, et que l'animal mis à mort est interdit en vertu du verset « le propriétaire du bœuf est quitte » (il ne tire aucun profit de sa bête). Les Tossafot discutent du moment visé par « assise sur la chaise d'accouchement » : après le verdict, selon eux, et non avant comme l'écrit Rachi.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Ces lois concernent le tribunal et le Temple et ne s'appliquent pas aujourd'hui telles quelles. La règle de sauver une vie même à Chabbat est un principe vivant (voir <a href='guemara_Yoma.83.html'>Yoma 83a</a>) ; pour toute situation concrète, consulter un rabbin compétent.</p>
+    <p>Ces lois concernent les exécutions du tribunal, qui n'ont plus cours. On en retient deux principes : l'enfant à naître, une fois le travail commencé, est une personne distincte ; et l'on profane le Chabbat même en cas de doute pour sauver un enfant à naître (daf 7a-b). Voir le <a href="guemara_Arakhin.6.html">daf 6</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

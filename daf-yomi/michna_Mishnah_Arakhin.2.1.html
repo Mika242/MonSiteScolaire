@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 1 · Daf 7b</h1>
     <p>Chapitre 2, Michna 1</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.2.1.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.7.html">Guemara du daf 7 →</a></div>
   </div>
 </header>
 
@@ -141,52 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֵין בָּעֲרָכִין פָּחוּת מִסֶּלַע, וְלֹא יָתֵר עַל חֲמִשִּׁים סָלַע. כֵּיצַד, נָתַן סֶלַע וְהֶעֱשִׁיר, אֵינוֹ נוֹתֵן כְּלוּם. פָּחוֹת מִסֶּלַע וְהֶעֱשִׁיר, נוֹתֵן חֲמִשִּׁים סָלַע. הָיָה בְיָדָיו חָמֵשׁ סְלָעִים, רַבִּי מֵאִיר אוֹמֵר, אֵינוֹ נוֹתֵן אֶלָּא אֶחָת. וַחֲכָמִים אוֹמְרִים, נוֹתֵן אֶת כֻּלָּם. אֵין בָּעֲרָכִין פָּחוּת מִסֶּלַע, וְלֹא יָתֵר עַל חֲמִשִּׁים סֶלַע. אֵין פֶּתַח בַּטּוֹעָה פָּחוּת מִשִּׁבְעָה, וְלֹא יָתֵר עַל שִׁבְעָה עָשָׂר. אֵין בַּנְּגָעִים פָּחוּת מִשָּׁבוּעַ אֶחָד, וְלֹא יָתֵר עַל שְׁלשָׁה שָׁבוּעוֹת: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (2:1, 7b).</b> On ne demande pas moins d'une <i>sela</i> pour une évaluation, ni plus de cinquante <i>sela</i>. Comment ? Celui qui a donné une <i>sela</i> puis s'est enrichi n'a rien à ajouter ; celui qui a donné moins d'une <i>sela</i> puis s'est enrichi doit donner cinquante <i>sela</i>. S'il y avait cinq <i>sela</i> chez un pauvre et qu'il a promis plus : Rabbi Méir dit qu'il donne une <i>sela</i> ; les Sages disent qu'il donne les cinq. On ne demande pas moins d'une <i>sela</i> ni plus de cinquante.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>One cannot be charged for a valuation less than a <i>sela</i>, nor</b> can one be charged <b>more than fifty <i>sela</i>. How so?</b> If <b>one gave one <i>sela</i> and became wealthy,</b> he is <b>not</b> required to <b>give anything</b> more, as he has fulfilled his obligation. If he gave <b>less than a <i>sela</i> and became wealthy,</b> he is required to <b>give fifty <i>sela</i>,</b> as he has not fulfilled his obligation. If <b>there were five <i>sela</i> in</b> the <b>possession</b> of the destitute person, and the valuation he undertook is more than five <i>sela</i>, how much should he pay? <b>Rabbi Meir says: He gives only one</b> <i>sela</i> and thereby fulfills his obligation. <b>And the Rabbis say: He gives all</b> five. <b>One cannot be charged for a valuation less than a <i>sela</i>; nor</b> can one be charged <b>more than fifty <i>sela</i>.</b> If a woman experienced a discharge of blood and is <b>unsure</b> whether it was during her days of menstruation or during the eleven days that would render her a <i>zava</i>, the <b>alleviation</b> of her state of uncertainty does <b>not</b> occur in <b>fewer than seven</b> clean days, <b>nor</b> in <b>more than seventeen</b> clean days, depending on the number of days that she experiences the discharge. There are symptoms of leprosy that a priest will immediately confirm to be ritually pure or ritually impure, and there are others for which the priest quarantines the leper in order to determine his status. <b>With regard to leprous marks, there is no</b> quarantine that is <b>less than one week and none greater than three weeks.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֵין בָּעֲרָכִין פָּחוּת מִסֶּלַע, וְלֹא יָתֵר עַל חֲמִשִּׁים סָלַע. כֵּיצַד, נָתַן סֶלַע וְהֶעֱשִׁיר, אֵינוֹ נוֹתֵן כְּלוּם. פָּחוֹת מִסֶּלַע וְהֶעֱשִׁיר, נוֹתֵן חֲמִשִּׁים סָלַע. הָיָה בְיָדָיו חָמֵשׁ סְלָעִים, רַבִּי מֵאִיר אוֹמֵר, אֵינוֹ נוֹתֵן אֶלָּא אֶחָת. וַחֲכָמִים אוֹמְרִים, נוֹתֵן אֶת כֻּלָּם. אֵין בָּעֲרָכִין פָּחוּת מִסֶּלַע, וְלֹא יָתֵר עַל חֲמִשִּׁים סֶלַע. אֵין פֶּתַח בַּטּוֹעָה פָּחוּת מִשִּׁבְעָה, וְלֹא יָתֵר עַל שִׁבְעָה עָשָׂר. אֵין בַּנְּגָעִים פָּחוּת מִשָּׁבוּעַ אֶחָד, וְלֹא יָתֵר עַל שְׁלשָׁה שָׁבוּעוֹת: 
+</p></div><div class="heb-s"><p>אין בערכין פחות מסלע, ולא יתר על חמשים סלע. כיצד, נתן סלע והעשיר, אינו נותן כלום. פחות מסלע והעשיר, נותן חמשים סלע. היה בידיו חמש סלעים, רבי מאיר אומר, אינו נותן אלא אחת. וחכמים אומרים, נותן את כלם. אין בערכין פחות מסלע, ולא יתר על חמשים סלע. אין פתח בטועה פחות משבעה, ולא יתר על שבעה עשר. אין בנגעים פחות משבוע אחד, ולא יתר על שלשה שבועות: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (2:1, 7b).</b> Il n'y a pas d'évaluation inférieure à un sela, ni supérieure à cinquante sela. Comment ? S'il a donné un sela et s'est enrichi, il ne donne plus rien ; s'il a donné moins d'un sela et s'est enrichi, il donne cinquante sela. S'il avait en main cinq sela, Rabbi Meïr dit : il n'en donne qu'un ; et les Sages disent : il les donne tous. Il n'y a pas d'évaluation inférieure à un sela, ni supérieure à cinquante sela. Il n'y a pas d'« ouverture » pour la femme dans le doute (to'a) en moins de sept (jours propres), ni en plus de dix-sept. Il n'y a pas, pour les plaies (néga'im), d'isolement de moins d'une semaine, ni de plus de trois semaines.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna ouvre le chapitre 2 et traite du <b>minimum</b> (une <i>sela</i>) et du <b>maximum</b> (cinquante <i>sela</i>) de l'évaluation, ainsi que du <b>pauvre</b> qui ne peut payer. Elle oppose Rabbi Méir et les Sages sur ce que donne un pauvre qui possède cinq <i>sela</i>.</p>
+  <div class="explication-bloc"><p>Le chapitre 2 s'ouvre par une série de <b>minimums et de maximums</b> fixés par la Torah. Le premier concerne l'évaluation : la Torah fixe le montant selon l'âge et le sexe (cinquante sela au plus, pour un homme de vingt à soixante ans), mais le pauvre ne paie que « selon ses moyens » ; il ne peut cependant jamais payer moins d'un sela (« toute ton évaluation sera en sicles du sanctuaire »). Celui qui a payé un sela s'est acquitté, même s'il s'enrichit ensuite ; celui qui a payé moins n'a rien acquitté et, s'il s'enrichit, il doit le montant entier.</p><p>Pour le pauvre qui possède cinq sela, Rabbi Meïr dit qu'un seul suffit (le verset dit « cinquante » ou « sicle » : l'un ou l'autre), tandis que les Sages exigent tout ce qu'il a, puisque « selon les moyens » il peut donner davantage. La michna ajoute deux autres bornes : la femme qui a vu du sang sans savoir si elle est dans ses jours de règles ou de flux (zava) retrouve sa pureté après sept à dix-sept jours propres selon les cas (daf 8), et l'isolement d'une plaie de lèpre dure d'une à trois semaines.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Situation</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Règle</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum d'une évaluation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Une <i>sela</i></td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum d'une évaluation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cinquante <i>sela</i></td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">A donné une <i>sela</i> puis s'est enrichi</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rien à ajouter</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">A donné moins d'une <i>sela</i> puis s'est enrichi</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Doit donner cinquante <i>sela</i></td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Pauvre avec cinq <i>sela</i>, engagement plus élevé</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">R. Méir : une <i>sela</i> ; Sages : les cinq</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Domaine</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Minimum</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Maximum</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Un sela</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cinquante sela</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Femme dans le doute (to'a)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sept jours propres</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Dix-sept jours propres</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Isolement d'une plaie</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Une semaine</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trois semaines</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p><b>Commentaire de la Guemara (7b).</b> Le minimum d'une <i>sela</i> vient de Lévitique 27:25 (« selon le chekel du sanctuaire »), le maximum de 27:3 (cinquante chekels). Rabbi Méir : « selon les moyens de celui qui a fait le vœu » (27:8) enseigne qu'on regarde ses moyens ; les Sages l'utilisent pour dire qu'on prend tout ce qu'il a, jusqu'au maximum.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que le pauvre est jugé « selon ses moyens » au moment où il paie, et que s'il n'a pas donné le minimum d'un sela, son obligation reste entière. Les Tossafot précisent que « moins d'un sela » n'est pas limitatif : même celui à qui il ne manque qu'un sela sur le montant entier doit tout payer s'il s'enrichit. La Guemara (7b-8b) explique les deux bornes de la femme dans le doute.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Ces lois concernent le tribunal et le Temple et ne s'appliquent pas aujourd'hui telles quelles. La règle de sauver une vie même à Chabbat est un principe vivant (voir <a href='guemara_Yoma.83.html'>Yoma 83a</a>) ; pour toute situation concrète, consulter un rabbin compétent.</p>
+    <p>Les évaluations ne s'appliquent pas aujourd'hui. Les lois de la femme dans le doute (to'a) relèvent des lois de la pureté familiale (Yoré Dé'a 183 et suivants), où l'on suit aujourd'hui la rigueur des sept jours propres pour tout écoulement. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
