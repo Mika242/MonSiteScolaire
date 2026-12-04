@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 4 · Daf 18a</h1>
     <p>Chapitre 4, Michna 4</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.4.4.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.18.html">Guemara du daf 18 →</a></div>
   </div>
 </header>
 
@@ -141,51 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>שָׁנִים בַּנִּדָּר כֵּיצַד, יֶלֶד שֶׁהֶעֱרִיךְ אֶת הַזָּקֵן, נוֹתֵן עֵרֶךְ זָקֵן. וְזָקֵן שֶׁהֶעֱרִיךְ אֶת הַיֶּלֶד, נוֹתֵן עֵרֶךְ יֶלֶד. וַעֲרָכִים בַּנֶּעֱרָךְ כֵּיצַד, אִישׁ שֶׁהֶעֱרִיךְ אֶת הָאִשָּׁה, נוֹתֵן עֵרֶךְ אִשָּׁה. וְאִשָּׁה שֶׁהֶעֱרִיכָה אֶת הָאִישׁ, נוֹתֶנֶת עֵרֶךְ אִישׁ. וְהָעֵרֶךְ בִּזְמַן הָעֵרֶךְ כֵּיצַד, הֶעֱרִיכוֹ פָּחוּת מִבֶּן חָמֵשׁ וְנַעֲשָׂה יוֹתֵר עַל בֶּן חָמֵשׁ, פָּחוּת מִבֶּן עֶשְׂרִים וְנַעֲשָׂה יוֹתֵר עַל בֶּן עֶשְׂרִים, נוֹתֵן כִּזְמַן הָעֵרֶךְ. יוֹם שְׁלֹשִׁים, כִּלְמַטָּה מִמֶּנּוּ. שְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים, כִּלְמַטָּה מִמֶּנּוּ, שֶׁנֶּאֱמַר (ויקרא כז), וְאִם מִבֶּן שִׁשִּׁים שָׁנָה וָמַעְלָה אִם זָכָר, הֲרֵי אָנוּ לְמֵדִים בְּכֻלָּם מִשְּׁנַת שִׁשִּׁים. מַה שְּׁנַת שִׁשִּׁים כִּלְמַטָּה מִמֶּנָּה, אַף שְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים כִּלְמַטָּה מִמֶּנָּה. הֵן. אִם עָשָׂה שְׁנַת שִׁשִּׁים כִּלְמַטָּה מִמֶּנָּה לְהַחֲמִיר, נַעֲשֶׂה שְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים כִּלְמַטָּה מִמֶּנָּה לְהָקֵל. תַּלְמוּד לוֹמַר, שָׁנָה שָׁנָה, לִגְזֵרָה שָׁוָה. מַה שָּׁנָה הָאֲמוּרָה בִשְׁנַת שִׁשִּׁים, כִּלְמַטָּה מִמֶּנָּה, אַף שָׁנָה הָאֲמוּרָה בִשְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים, כִּלְמַטָּה מִמֶּנָּה, בֵּין לְהָקֵל בֵּין לְהַחֲמִיר. רַבִּי אֶלְעָזָר אוֹמֵר, עַד שֶׁיִּהְיוּ יְתֵרוֹת עַל הַשָּׁנִים חֹדֶשׁ וְיוֹם אֶחָד: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (4:4, 18a).</b> La somme fixée selon les années dépend de l'âge de la personne évaluée : un jeune qui évalue un vieillard donne l'évaluation d'un vieillard, et un vieillard qui évalue un jeune celle d'un jeune. La distinction entre homme et femme se dit de la personne évaluée : un homme qui évalue une femme donne l'évaluation d'une femme. La différence d'âge se juge au moment du vœu : si l'on évalue un enfant de moins de cinq ans et qu'il atteint cinq ans avant le paiement, on donne selon son âge au moment de l'évaluation. La Torah prévoit trois catégories d'âge : de un mois à cinq ans, de cinq à vingt ans, de vingt à soixante ans. Pour un enfant de moins d'un mois, il n'y a pas d'évaluation. Le trentième jour, la cinquième année, la vingtième année et la soixantième année sont comme la période qui précède. Rabbi Eliézer dit : jusqu'à un mois et un jour au-delà de ces âges.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>The sum fixed by the Torah based on <b>the years</b> of age is <b>in accordance with</b> the age of <b>the subject of the vow; how</b> so? <b>A youth who valuated an elder gives the valuation of an elder, and an elder who valuated a youth gives the valuation of a youth. And the</b> distinction based on sex that is written in the <i>halakhot</i> of <b>valuations</b> is stated <b>with regard to the one valuated; how</b> so? <b>A man who valuated a woman gives the valuation of a woman, and a woman who valuated a man gives the valuation of a man.</b> <b>And the</b> different <b>valuation</b> based on the age of the one valuated is determined <b>at the time</b> one takes <b>the</b> vow of <b>valuation; how</b> so? If <b>one valuated</b> another when he was <b>less than five years old,</b> when his valuation is five shekels, <b>and</b> before payment to the Temple treasury the subject of the vow <b>became more than five years old,</b> when his valuation is ten shekels; or if <b>one valuated</b> another when he was <b>less than twenty years old,</b> when his valuation is ten shekels, <b>and</b> before payment to the Temple treasury the subject of the vow <b>became more than twenty years old,</b> when his valuation is fifty shekels, in all these cases <b>he gives</b> payment according to the age of the subject of the valuation <b>at the time of the valuation.</b> The Torah provides three age categories that determine the amount of the valuation: From the age of one month until age five, from age five until age twenty, and from age twenty until age sixty. For anyone less than one month old there is no valuation. The halakhic status of the <b>thirtieth day</b> is <b>like</b> that of the period <b>preceding</b> thirty days, and therefore the one who took the vow is exempt. Likewise, the halakhic status of the <b>fifth year and</b> the <b>twentieth year</b> is <b>like</b> that of the period <b>preceding them. As it is stated: “And if it is from sixty years old and upward”</b> (Leviticus 27:7), and <b>we derive all</b> the other age categories <b>from</b> the <b>sixtieth year: Just as</b> the halakhic status of the <b>sixtieth year,</b> where upward is written, is <b>like</b> that of the period <b>preceding it, so too,</b> the halakhic status of the <b>fifth year and</b> the <b>twentieth year</b> is <b>like</b> that of the period <b>preceding them.</b> The mishna asks: Is that <b>so?</b> Can one derive a <i>halakha</i> in this manner? <b>If</b> the Torah <b>rendered</b> the halakhic status of the <b>sixtieth year like</b> that of the period <b>preceding it</b> in order <b>to be stringent</b> and require one who valuated a sixty-year-old person to pay his valuation to the Temple treasury, <b>shall we render</b> the halakhic status of the <b>fifth year and</b> the <b>twentieth year like</b> that of the period <b>preceding</b> them in order <b>to be lenient</b> and pay a lower sum? Therefore, <b>the verse states “year”</b> with regard to the fifth and twentieth years (see Leviticus 27:3–6), and <b>“year”</b> with regard to the sixtieth year (Leviticus 27:7), <b>for a verbal analogy. Just as</b> the halakhic status of the <b>year stated with regard to</b> the <b>sixtieth year</b> is <b>like</b> that of the period <b>preceding</b> it, <b>so too,</b> the halakhic status of the <b>year stated with regard to</b> the <b>fifth year and</b> the <b>twentieth year</b> is <b>like</b> that of the period <b>preceding</b> them, <b>both</b> in order <b>to be lenient and</b> in order <b>to be stringent. Rabbi Eliezer says:</b> Their halakhic status remains like that of the period preceding it, <b>until they will be</b> aged one <b>month and one day beyond the</b> fifth, twentieth, and sixtieth <b>years.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>שָׁנִים בַּנִּדָּר כֵּיצַד, יֶלֶד שֶׁהֶעֱרִיךְ אֶת הַזָּקֵן, נוֹתֵן עֵרֶךְ זָקֵן. וְזָקֵן שֶׁהֶעֱרִיךְ אֶת הַיֶּלֶד, נוֹתֵן עֵרֶךְ יֶלֶד. וַעֲרָכִים בַּנֶּעֱרָךְ כֵּיצַד, אִישׁ שֶׁהֶעֱרִיךְ אֶת הָאִשָּׁה, נוֹתֵן עֵרֶךְ אִשָּׁה. וְאִשָּׁה שֶׁהֶעֱרִיכָה אֶת הָאִישׁ, נוֹתֶנֶת עֵרֶךְ אִישׁ. וְהָעֵרֶךְ בִּזְמַן הָעֵרֶךְ כֵּיצַד, הֶעֱרִיכוֹ פָּחוּת מִבֶּן חָמֵשׁ וְנַעֲשָׂה יוֹתֵר עַל בֶּן חָמֵשׁ, פָּחוּת מִבֶּן עֶשְׂרִים וְנַעֲשָׂה יוֹתֵר עַל בֶּן עֶשְׂרִים, נוֹתֵן כִּזְמַן הָעֵרֶךְ. יוֹם שְׁלֹשִׁים, כִּלְמַטָּה מִמֶּנּוּ. שְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים, כִּלְמַטָּה מִמֶּנּוּ, שֶׁנֶּאֱמַר (ויקרא כז), וְאִם מִבֶּן שִׁשִּׁים שָׁנָה וָמַעְלָה אִם זָכָר, הֲרֵי אָנוּ לְמֵדִים בְּכֻלָּם מִשְּׁנַת שִׁשִּׁים. מַה שְּׁנַת שִׁשִּׁים כִּלְמַטָּה מִמֶּנָּה, אַף שְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים כִּלְמַטָּה מִמֶּנָּה. הֵן. אִם עָשָׂה שְׁנַת שִׁשִּׁים כִּלְמַטָּה מִמֶּנָּה לְהַחֲמִיר, נַעֲשֶׂה שְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים כִּלְמַטָּה מִמֶּנָּה לְהָקֵל. תַּלְמוּד לוֹמַר, שָׁנָה שָׁנָה, לִגְזֵרָה שָׁוָה. מַה שָּׁנָה הָאֲמוּרָה בִשְׁנַת שִׁשִּׁים, כִּלְמַטָּה מִמֶּנָּה, אַף שָׁנָה הָאֲמוּרָה בִשְׁנַת חָמֵשׁ וּשְׁנַת עֶשְׂרִים, כִּלְמַטָּה מִמֶּנָּה, בֵּין לְהָקֵל בֵּין לְהַחֲמִיר. רַבִּי אֶלְעָזָר אוֹמֵר, עַד שֶׁיִּהְיוּ יְתֵרוֹת עַל הַשָּׁנִים חֹדֶשׁ וְיוֹם אֶחָד: 
+</p></div><div class="heb-s"><p>שנים בנדר כיצד, ילד שהעריך את הזקן, נותן ערך זקן. וזקן שהעריך את הילד, נותן ערך ילד. וערכים בנערך כיצד, איש שהעריך את האשה, נותן ערך אשה. ואשה שהעריכה את האיש, נותנת ערך איש. והערך בזמן הערך כיצד, העריכו פחות מבן חמש ונעשה יותר על בן חמש, פחות מבן עשרים ונעשה יותר על בן עשרים, נותן כזמן הערך. יום שלשים, כלמטה ממנו. שנת חמש ושנת עשרים, כלמטה ממנו, שנאמר (ויקרא כז), ואם מבן ששים שנה ומעלה אם זכר, הרי אנו למדים בכלם משנת ששים. מה שנת ששים כלמטה ממנה, אף שנת חמש ושנת עשרים כלמטה ממנה. הן. אם עשה שנת ששים כלמטה ממנה להחמיר, נעשה שנת חמש ושנת עשרים כלמטה ממנה להקל. תלמוד לומר, שנה שנה, לגזרה שוה. מה שנה האמורה בשנת ששים, כלמטה ממנה, אף שנה האמורה בשנת חמש ושנת עשרים, כלמטה ממנה, בין להקל בין להחמיר. רבי אלעזר אומר, עד שיהיו יתרות על השנים חדש ויום אחד: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (4:4, 18a).</b> Les années d'après celui qui est l'objet du vœu : comment ? Un jeune qui a évalué un vieillard donne l'évaluation d'un vieillard ; un vieillard qui a évalué un jeune donne l'évaluation d'un jeune. Les évaluations d'après celui qui est évalué : comment ? Un homme qui a évalué une femme donne l'évaluation d'une femme ; une femme qui a évalué un homme donne l'évaluation d'un homme. Et l'évaluation au moment de l'évaluation : comment ? S'il l'a évalué à moins de cinq ans et qu'il a dépassé cinq ans, à moins de vingt ans et qu'il a dépassé vingt ans, il donne selon le moment de l'évaluation.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna détaille les <b>critères d'âge et de sexe</b> de l'évaluation : on suit l'âge et le sexe de la personne évaluée et son âge au moment du vœu. Elle fixe les trois tranches d'âge de la Torah et le statut des jours-limites, avec le désaccord de Rabbi Eliézer.</p>
+  <div class="explication-bloc"><p>La michna développe trois des principes posés en 4:1. Le barème de la Torah dépend de l'âge et du sexe de la <b>personne évaluée</b>, non de celui qui fait le vœu : un jeune homme de vingt ans qui évalue un vieillard de plus de soixante ans paie l'évaluation du vieillard (quinze sicles), et un vieillard qui évalue un jeune paie celle du jeune (cinquante sicles). De même, l'homme qui évalue une femme paie l'évaluation d'une femme, et inversement.</p><p>L'âge se fige au <b>moment du vœu</b> : si l'enfant évalué avait moins de cinq ans (cinq sicles) et en a plus de cinq au paiement (vingt sicles pour un garçon), ou moins de vingt ans puis plus, on paie selon l'âge au moment du vœu. La Guemara (18a) l'apprend de « selon ton évaluation, il restera », alors que le vœu de valeur (damim) se paie selon la valeur au moment du paiement.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Tranche d'âge</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation (homme)</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">1 mois à 5 ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">5 sicles</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">5 à 20 ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">20 sicles</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">20 à 60 ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sicles</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Plus de 60 ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">15 sicles</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Tranche d'âge (Lévitique 27)</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Homme</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Femme</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Un mois à cinq ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">5 sicles</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">3 sicles</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Cinq à vingt ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">20 sicles</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">10 sicles</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Vingt à soixante ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">50 sicles</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">30 sicles</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Plus de soixante ans</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">15 sicles</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">10 sicles</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La michna fonde le statut des jours-limites sur une analogie : « et plus » (Lévitique 27:7) à propos de soixante ans indique que ce jour est comme la période qui précède ; les autres âges suivent par analogie du mot « an ». Elle précise : si la Torah l'a fait pour être stricte à soixante ans, le ferait-on pour être indulgent à cinq et vingt ans ? Le mot « an » écrit pour les trois âges fonde une analogie verbale valable dans les deux sens. Rabbi Eliézer exige un mois et un jour de plus, à partir de l'analogie avec le dénombrement des Lévites.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que « jeune » désigne ici celui qui a de vingt à soixante ans, dont l'évaluation est de cinquante sicles, et que le barème ne se règle jamais sur celui qui évalue. La Guemara (18a) compare la valeur d'une perle chez des pauvres et précise que celui qui évalue un membre vital (sa tête) doit l'évaluation entière.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Les valeurs d'évaluation ne sont plus appliquées, mais la règle de ne pas diminuer la dignité d'un enfant ou d'un vieillard par le montant guide les lois de la tsedaka. Voir <a href='guemara_Arakhin.2.html'>Arakhin 2</a> pour le cadre de l'évaluation. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les évaluations ne s'appliquent pas aujourd'hui. Les années se comptent « d'heure en heure » depuis la naissance, règle reprise pour l'âge de la majorité religieuse (treize ans pour un garçon, douze pour une fille). Voir le <a href="guemara_Arakhin.18.html">daf 18</a> et la michna <a href="michna_Mishnah_Arakhin.4.1.html">4:1</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
