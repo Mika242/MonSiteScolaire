@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 6 · Daf 21a</h1>
     <p>Chapitre 5, Michna 6</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.5.6.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.21.html">Guemara du daf 21 →</a></div>
   </div>
 </header>
 
@@ -141,51 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>חַיָּבֵי עֲרָכִים, מְמַשְׁכְּנִין אוֹתָן. חַיָּבֵי חַטָּאוֹת וַאֲשָׁמוֹת, אֵין מְמַשְׁכְּנִין אוֹתָן. חַיָּבֵי עוֹלוֹת וּשְׁלָמִים, מְמַשְׁכְּנִין אוֹתָן אַף עַל פִּי שֶׁאֵין מִתְכַּפֵּר לוֹ עַד שֶׁיִּתְרַצֶּה, שֶׁנֶּאֱמַר (ויקרא א), לִרְצוֹנוֹ, כּוֹפִין אוֹתוֹ עַד שֶׁיֹּאמַר, רוֹצֶה אָנִי. וְכֵן אַתָּה אוֹמֵר בְּגִטֵּי נָשִׁים, כּוֹפִין אוֹתוֹ עַד שֶׁיֹּאמַר, רוֹצֶה אָנִי: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (5:6, 21a).</b> Pour ceux qui doivent des évaluations, le tribunal saisit leurs biens. Pour ceux qui doivent des sacrifices pour la faute ou de culpabilité, il ne saisit pas, car ils ne tarderont pas à les apporter pour l'expiation. Pour ceux qui doivent des holocaustes et des sacrifices de paix, il saisit, car ils pourraient tarder. Bien que celui-ci ne soit pas expié avant d'apporter l'offrande de son plein gré (« de son gré », Lévitique 1:3), on le contraint jusqu'à ce qu'il dise : « je veux ». De même pour les actes de divorce des femmes : le mari ne divorce que de son gré, mais là où les Sages l'y obligent, le tribunal le contraint jusqu'à ce qu'il dise « je veux ».</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>With regard to those <b>obligated</b> to pay <b>valuations,</b> the court <b>repossesses their</b> property to pay their debt to the Temple treasury. With regard to those <b>obligated</b> to bring <b>sin offerings and guilt offerings,</b> the court <b>does not repossess their</b> property; since one is obligated to bring them for atonement he would not delay bringing them. But with regard to those <b>obligated</b> to bring <b>burnt offerings and peace offerings,</b> the court <b>repossesses their</b> property;since these offerings are not obligatory for atonement, one might delay bringing them. <b>Although</b> one obligated to bring burnt offerings and peace offerings <b>does not achieve atonement until he</b> brings the offering <b>of his own volition, as it is stated:</b> “He shall bring it to the entrance of the Tent of Meeting <b>of his volition”</b> (Leviticus 1:3), nevertheless the court <b>coerces him until he says: I want</b> to do so. <b>And likewise, you say</b> the same <b>with regard to women’s bills of divorce.</b> Although one divorces his wife only of his own volition, in any case where the Sages obligated a husband to divorce his wife the court <b>coerces him until he says: I want</b> to do so.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>חַיָּבֵי עֲרָכִים, מְמַשְׁכְּנִין אוֹתָן. חַיָּבֵי חַטָּאוֹת וַאֲשָׁמוֹת, אֵין מְמַשְׁכְּנִין אוֹתָן. חַיָּבֵי עוֹלוֹת וּשְׁלָמִים, מְמַשְׁכְּנִין אוֹתָן אַף עַל פִּי שֶׁאֵין מִתְכַּפֵּר לוֹ עַד שֶׁיִּתְרַצֶּה, שֶׁנֶּאֱמַר (ויקרא א), לִרְצוֹנוֹ, כּוֹפִין אוֹתוֹ עַד שֶׁיֹּאמַר, רוֹצֶה אָנִי. וְכֵן אַתָּה אוֹמֵר בְּגִטֵּי נָשִׁים, כּוֹפִין אוֹתוֹ עַד שֶׁיֹּאמַר, רוֹצֶה אָנִי: 
+</p></div><div class="heb-s"><p>חיבי ערכים, ממשכנין אותן. חיבי חטאות ואשמות, אין ממשכנין אותן. חיבי עולות ושלמים, ממשכנין אותן אף על פי שאין מתכפר לו עד שיתרצה, שנאמר (ויקרא א), לרצונו, כופין אותו עד שיאמר, רוצה אני. וכן אתה אומר בגטי נשים, כופין אותו עד שיאמר, רוצה אני: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (5:6, 21a).</b> Ceux qui doivent des évaluations, on prend des gages sur eux. Ceux qui doivent des offrandes expiatoires ('hatat) et des offrandes de culpabilité (acham), on ne prend pas de gages sur eux. Ceux qui doivent des holocaustes et des offrandes de paix (chelamim), on prend des gages sur eux ; bien qu'il n'obtienne l'expiation que s'il le veut, comme il est dit « il l'apportera de son plein gré » (Lévitique 1:3), on le contraint jusqu'à ce qu'il dise « je veux ». Et de même pour les actes de divorce des femmes : on le contraint jusqu'à ce qu'il dise « je veux ».</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna traite de la <b>contrainte du tribunal</b> sur les biens de celui qui doit une évaluation ou un sacrifice : elle établit qu'on ne saisit pas pour une faute ou une culpabilité (apportées vite), mais qu'on saisit pour un holocauste ou un sacrifice de paix, et conclut par la contrainte du mari en cas de divorce obligatoire.</p>
+  <div class="explication-bloc"><p>La michna fixe quand le tribunal peut <b>saisir des gages</b> pour garantir une dette envers le Temple. L'évaluation est une dette d'argent : on saisit. Pour la 'hatat et l'acham, offrandes qui expient une faute, il est inutile de saisir : celui qui les doit ne tardera pas, car il veut être pardonné. L'holocauste et l'offrande de paix sont des offrandes de vœu ou de don, sans urgence pour celui qui les doit : on craint qu'il ne tarde, et l'on saisit.</p><p>Mais l'holocauste doit être apporté « de son plein gré ». Comment concilier la contrainte et la bonne volonté ? On le contraint « jusqu'à ce qu'il dise : je veux » ; au fond de lui, explique-t-on, il veut accomplir ce que la Torah exige, et la contrainte ne fait que lever ce qui l'en empêche. La même règle vaut pour l'acte de divorce, que le mari doit donner de son plein gré : là où les Sages l'obligent à divorcer, le tribunal le contraint jusqu'à ce qu'il dise « je veux ».</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Obligation</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Saisie par le tribunal ?</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Oui</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sacrifice pour la faute ou de culpabilité</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non (il l'apportera vite)</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Holocauste ou sacrifice de paix</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Oui</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Divorce obligatoire</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le tribunal contraint jusqu'à « je veux »</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Dette</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Gages ?</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Raison</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluations</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Oui</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Dette d'argent envers le Temple</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">'Hatat, acham</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Non</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Il ne tardera pas : il veut son expiation</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Holocauste, offrande de paix</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Oui</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sans urgence pour lui : il pourrait tarder</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Acte de divorce imposé par les Sages</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Contrainte</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Jusqu'à ce qu'il dise « je veux »</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (21a) : Rav Pappa précise qu'il y a des exceptions : le tribunal saisit pour le sacrifice pour la faute du naziréen (si le rasage est valable sans lui), et ne saisit pas pour l'holocauste de la femme après l'accouchement (qui doit l'apporter avant de manger du sacrifice) ni pour l'holocauste du lépreux (qui empêche sa pureté complète). Shmuel : l'holocauste exige le consentement de celui qui reçoit l'expiation ; Ulla : pas au moment de la désignation. Rav Sheshet : un divorce donné sous contrainte dont on a déclaré d'avance l'invalidité.</p></div>
+  <div class="explication-bloc"><p>Rachi précise que l'offrande de paix, même si elle expie un commandement positif négligé, n'est pas une obligation pressante, et c'est pourquoi on saisit des gages. La Guemara (21a) nuance : Rav Pappa montre qu'on saisit parfois pour une 'hatat (celle du naziréen, qui peut négliger la dernière offrande) et qu'on ne saisit pas pour l'holocauste du lépreux, indispensable à sa purification.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La contrainte du tribunal jusqu'à « je veux » est un principe essentiel : voir <a href='../choulhan-aroukh/eh_163.html'>Even Ha'Ezer 163</a> pour l'application au divorce. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Le principe « on le contraint jusqu'à ce qu'il dise : je veux » est appliqué au divorce imposé par le tribunal (Even haEzer 154) ; la Guemara (21a-b) en tire, avec Rav Chéchet, la règle de la protestation préalable (moda'a), qui peut annuler un acte de divorce. Voir le <a href="guemara_Arakhin.21.html">daf 21</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 1 · Daf 21b</h1>
     <p>Chapitre 6, Michna 1</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.6.1.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.21.html">Guemara du daf 21 →</a></div>
   </div>
 </header>
 
@@ -141,50 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>שׁוּם הַיְתוֹמִים, שְׁלשִׁים יוֹם, וְשׁוּם הַהֶקְדֵּשׁ, שִׁשִּׁים יוֹם, וּמַכְרִיזִין בַּבֹּקֶר וּבָעָרֶב. הַמַּקְדִּישׁ נְכָסָיו וְהָיְתָה עָלָיו כְּתֻבַּת אִשָּׁה, רַבִּי אֱלִיעֶזֶר אוֹמֵר, כְּשֶׁיְּגָרְשֶׁנָּה, יַדִּיר הֲנָאָה. רַבִּי יְהוֹשֻׁעַ אוֹמֵר, אֵינוֹ צָרִיךְ. כַּיוֹצֵא בוֹ אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, אַף הֶעָרֵב לָאִשָּׁה בִכְתֻבָּתָה וְהָיָה בַעְלָהּ מְגָרְשָׁהּ, יַדִּיר הֲנָאָה, שֶׁמָּא יַעֲשֶׂה קְנוּנְיָא עַל נְכָסָיו שֶׁל זֶה וְיַחֲזִיר אֶת אִשְׁתּוֹ: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (6:1, 21b).</b> On proclame l'estimation du bien des orphelins mineurs pendant trente jours, et celle du bien consacré du Temple pendant soixante jours, et on le proclame le matin et le soir. Celui qui consacre ses biens alors qu'une dette (ketouba) pèse sur eux : Rabbi Eliézer dit que, lorsqu'il la divorce, il doit faire vœu de ne tirer aucun profit d'elle, pour éviter la collusion ; Rabbi Yehoshoua dit qu'il n'y est pas tenu. Rabban Chimon ben Gamliel : même pour le garant d'une femme pour sa ketouba, il fait ce vœu, de peur que lui et sa femme s'entendent pour toucher sur les biens du garant et se remarier.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p>One proclaims, i.e., publicly announces, <b>the appraisal of the</b> property inherited by minor <b>orphans,</b> which is being sold to repay their father’s debt, for <b>thirty days,</b> in order to receive the maximal price. <b>And</b> one proclaims <b>the appraisal of consecrated</b> property that is being sold by the Temple treasury for <b>sixty days, and one proclaims</b> it <b>in the morning and in the evening.</b> In the case of <b>one who consecrates his property and there was</b> the outstanding debt <b>of the marriage contract of</b> his <b>wife,</b> for whose repayment one’s property is liened, <b>Rabbi Eliezer says: When he divorces her, he shall vow</b> that <b>benefit</b> from her is forbidden to him. This is to prevent collusion, by which he divorces her, she collects payment from the consecrated property, and he then remarries her. <b>Rabbi Yehoshua says: He need not</b> do so. <b>On a similar note, Rabban Shimon ben Gamliel said: Even</b> in the case of <b>the guarantor of a woman for her marriage contract, and her husband was divorcing her</b> and could not pay the debt, the husband <b>shall vow</b> that <b>benefit</b> from her is forbidden to him, <b>lest he</b> and his wife <b>engage in collusion [<i>kinunya</i>]</b> and collect payment from the property of <b>that</b> guarantor, <b>and</b> then the husband <b>will remarry his wife.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>שׁוּם הַיְתוֹמִים, שְׁלשִׁים יוֹם, וְשׁוּם הַהֶקְדֵּשׁ, שִׁשִּׁים יוֹם, וּמַכְרִיזִין בַּבֹּקֶר וּבָעָרֶב. הַמַּקְדִּישׁ נְכָסָיו וְהָיְתָה עָלָיו כְּתֻבַּת אִשָּׁה, רַבִּי אֱלִיעֶזֶר אוֹמֵר, כְּשֶׁיְּגָרְשֶׁנָּה, יַדִּיר הֲנָאָה. רַבִּי יְהוֹשֻׁעַ אוֹמֵר, אֵינוֹ צָרִיךְ. כַּיוֹצֵא בוֹ אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, אַף הֶעָרֵב לָאִשָּׁה בִכְתֻבָּתָה וְהָיָה בַעְלָהּ מְגָרְשָׁהּ, יַדִּיר הֲנָאָה, שֶׁמָּא יַעֲשֶׂה קְנוּנְיָא עַל נְכָסָיו שֶׁל זֶה וְיַחֲזִיר אֶת אִשְׁתּוֹ: 
+</p></div><div class="heb-s"><p>שום היתומים, שלשים יום, ושום ההקדש, ששים יום, ומכריזין בבקר ובערב. המקדיש נכסיו והיתה עליו כתבת אשה, רבי אליעזר אומר, כשיגרשנה, ידיר הנאה. רבי יהושע אומר, אינו צריך. כיוצא בו אמר רבן שמעון בן גמליאל, אף הערב לאשה בכתבתה והיה בעלה מגרשה, ידיר הנאה, שמא יעשה קנוניא על נכסיו של זה ויחזיר את אשתו: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (6:1, 21b).</b> L'estimation [des biens] des orphelins, [on la proclame] trente jours ; l'estimation du bien consacré, soixante jours ; et on proclame matin et soir. Celui qui consacre ses biens alors qu'il doit à sa femme sa ketouba : Rabbi Eliézer dit : quand il la répudie, il fait un vœu [de s'interdire] tout profit d'elle. Rabbi Yehochoua dit : il n'en a pas besoin. De même, Rabban Chimon ben Gamliel dit : même le garant de la ketouba d'une femme, si son mari la répudiait, il fait un vœu [de s'interdire] tout profit d'elle, de peur qu'ils ne s'entendent sur les biens de celui-là et qu'il ne la reprenne.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna ouvre le chapitre 6 par les lois de la <b>vente publique</b> des biens des orphelins et des biens consacrés, et de la <b>collusion</b> entre mari et femme pour percevoir une ketouba sur des biens consacrés.</p>
+  <div class="explication-bloc"><p>Le chapitre 6 (« Choum hayetomim ») commence par la vente publique. Quand le tribunal vend un champ des orphelins mineurs pour payer une dette de leur père, ou quand le trésorier vend un champ du Temple, on veut en obtenir le meilleur prix : on fait proclamer la vente trente jours pour les orphelins, soixante pour le Temple, matin et soir. La Guemara (21b) explique : le matin, quand les ouvriers partent aux champs, un acheteur intéressé leur demande d'aller voir le champ ; le soir, quand ils rentrent, il se souvient de leur demander leur avis.</p><p>La michna traite ensuite de la collusion. Celui qui consacre ses biens alors qu'il doit une ketouba pourrait divorcer pour que sa femme se paie sur les biens consacrés (sa créance est antérieure), puis la reprendre : le Temple serait spolié. Rabbi Eliézer exige qu'en la répudiant il s'interdise par vœu tout profit d'elle, ce qui empêche le remariage ; Rabbi Yehochoua juge la précaution inutile. Rabban Chimon ben Gamliel applique la même précaution au garant de la ketouba : le mari pourrait divorcer pour que sa femme se paie sur les biens du garant, puis la reprendre.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Bien</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Délai de proclamation</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Biens d'orphelins mineurs vendus pour une dette</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Trente jours</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Biens consacrés vendus par le Temple</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Soixante jours</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Moment de la proclamation</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Matin et soir</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Règle</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Biens des orphelins mis en vente</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Proclamation trente jours, matin et soir</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Bien consacré mis en vente</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Proclamation soixante jours, matin et soir</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Consécration alors qu'une ketouba est due</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">R. Eliézer : vœu d'interdiction en la répudiant ; R. Yehochoua : inutile</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Garant de la ketouba</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabban Chimon ben Gamliel : même précaution</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (21b) : on proclame le matin et le soir, quand les ouvriers partent aux champs et quand ils en reviennent. La baraïta ajoute la formule : « le champ d'un tel, ses limites, sa qualité (rendement), son estimation : que celui qui veut l'acheter vienne » ; on précise qu'on le vend pour la ketouba ou pour un créancier, car certains préfèrent traiter avec un créancier (plus indulgent sur la qualité de la monnaie).</p></div>
+  <div class="explication-bloc"><p>Rachi explique que le tribunal « descend » dans les biens des orphelins pour payer un créancier, et qu'on estime la terre avant de la proclamer. Les Tossafot demandent pourquoi la michna ne parle que des orphelins, alors que le tribunal proclame aussi pour un adulte dont il saisit les biens. La baraïta précise le contenu de la proclamation : le champ, ses limites, son rendement, son prix, et le fait qu'il est vendu pour payer une ketouba ou un créancier.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>La proclamation publique avant la vente d'un bien est un principe de transparence du marché, encore étudié en droit civil (voir <a href='../choulhan-aroukh/hm_107.html'>'Hochen Michpat 107</a>). Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les règles de la vente publique des biens d'orphelins par le tribunal se retrouvent dans 'Hochen Michpat (lois du recouvrement des dettes sur les orphelins). Voir le <a href="guemara_Arakhin.21.html">daf 21</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
