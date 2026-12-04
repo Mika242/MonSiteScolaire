@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 3 · Daf 17b</h1>
     <p>Chapitre 4, Michna 3</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.4.3.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.17.html">Guemara du daf 17 →</a></div>
   </div>
 </header>
 
@@ -141,44 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֲבָל בַּקָּרְבָּנוֹת אֵינוֹ כֵן, אֲפִלּוּ אָבִיו מֵת וְהִנִּיחַ לוֹ רִבּוֹא, סְפִינָתוֹ בַיָּם וּבָאוּ בְרִבּוֹאוֹת, אֵין לַהֶקְדֵּשׁ בָּהֶן כְּלוּם: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (4:3, 17b).</b> Mais pour les offrandes du lépreux il n'en va pas ainsi : les offrandes qu'on apporte se règlent sur sa situation au moment où il les apporte. Même s'il est connu que son père est mort en lui laissant dix mille dinars, ou que son bateau est en mer avec dix mille dinars de marchandises à venir, le trésor du Temple n'y a pas part : son paiement se règle sur sa situation présente.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>But with regard to</b> the <b>offerings</b> of a leper <b>that is not so,</b> as the offerings that one brings are determined by his status at the time he brings them. <b>Even</b> if it is common knowledge that <b>his father died and left him</b> an inheritance of <b>ten thousand</b> dinars, <b>or</b> that <b>his ship is at sea and</b> merchandise valued at <b>ten thousand</b> dinars <b>is coming into his</b> possession, <b>the Temple</b> treasury <b>has no</b> share <b>in it.</b> His payment is determined solely by his present situation.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֲבָל בַּקָּרְבָּנוֹת אֵינוֹ כֵן, אֲפִלּוּ אָבִיו מֵת וְהִנִּיחַ לוֹ רִבּוֹא, סְפִינָתוֹ בַיָּם וּבָאוּ בְרִבּוֹאוֹת, אֵין לַהֶקְדֵּשׁ בָּהֶן כְּלוּם: 
+</p></div><div class="heb-s"><p>אבל בקרבנות אינו כן, אפלו אביו מת והניח לו רבוא, ספינתו בים ובאו ברבואות, אין להקדש בהן כלום: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (4:3, 17b).</b> S'il était pauvre et s'est enrichi, ou riche et s'est appauvri, il donne l'évaluation d'un riche. Rabbi Yehouda dit : même s'il était pauvre, s'est enrichi et s'est de nouveau appauvri, il donne l'évaluation d'un riche. Mais pour les sacrifices il n'en est pas ainsi. Même si son père est mort en lui laissant dix mille [dinars], ou si son navire est en mer et [lui apporte] dix mille, le Temple n'y a aucune part.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna précise que pour le lépreux la <b>situation présente</b> décide : des richesses attendues mais non encore reçues ne le rendent pas riche.</p></div>
+  <div class="explication-bloc"><p>Si la situation de celui qui a fait un vœu d'évaluation change entre le vœu et le paiement, on retient la situation la plus lourde : il paie l'évaluation d'un riche s'il était riche au moment du vœu (« selon la bouche de celui qui fait le vœu ») ou s'il l'est devenu au moment du paiement (« selon les moyens »). Pour Rabbi Yehouda, il suffit même qu'il ait été riche entre les deux : pour être traité en pauvre, il faut l'avoir été du début à la fin (« s'il est pauvre, lui »).</p><p>Le sacrifice du lépreux, en revanche, se règle sur la situation au moment où il l'apporte. Et la fin de la michna précise, pour l'évaluation : on regarde ce que le pauvre possède au moment de l'estimation par le cohen ; un héritage attendu ou un navire en mer ne comptent pas, le Temple n'y a pas de part.</p>
+<table style="width:100%; border-collapse:collapse; margin:12px 0;">
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Situation</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Pauvre au vœu, riche au paiement</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation d'un riche</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Riche au vœu, pauvre au paiement</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation d'un riche</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Pauvre, riche puis de nouveau pauvre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi Yehouda : évaluation d'un riche</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Héritage ou navire attendus</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Ne comptent pas</td></tr>
+</table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (18a) précise le cas : « son père est mort » ne peut signifier que son père est en train de mourir (Rabbi Abbahou), car s'il était mort, il serait déjà riche ; elle explique le bateau par un bateau loué à d'autres (Rav 'Hisda) ou par l'avis de Rabbi Eliézer, pour qui les biens servant au commerce ne comptent pas.</p></div>
+  <div class="explication-bloc"><p>Rachi explique que, pour les sacrifices, tout dépend du moment où le lépreux apporte ses offrandes, et que la fin de la michna (le père mort, le navire en mer) se rapporte aux évaluations : le cohen estime ce que le pauvre possède à l'instant. Les Tossafot discutent cette lecture. La Guemara (17b) rattache à cette discussion le moment qui fixe le statut du lépreux (le sacrifice expiatoire, le sacrifice de culpabilité ou les oiseaux).</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>Une richesse attendue ne change pas l'obligation tant qu'elle n'est pas acquise : le principe du « dans l'état présent » guide les lois de la tsedaka. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Ces lois ne s'appliquent pas aujourd'hui. Voir les michnayot <a href="michna_Mishnah_Arakhin.4.1.html">4:1</a> et <a href="michna_Mishnah_Arakhin.4.2.html">4:2</a>, et le <a href="guemara_Arakhin.17.html">daf 17</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

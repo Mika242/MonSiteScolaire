@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 1 · Daf 17a</h1>
     <p>Chapitre 4, Michna 1</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.4.1.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.17.html">Guemara du daf 17 →</a></div>
   </div>
 </header>
 
@@ -141,50 +183,45 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>הֶשֵּׂג יָד, בַּנּוֹדֵר. וְהַשָּׁנִים, בַּנִּדָּר. וְהָעֲרָכִים, בַּנֶּעֱרָךְ, וְהָעֵרֶךְ, בִּזְמַן הָעֵרֶךְ. הֶשֵּׂג יָד בַּנּוֹדֵר, כֵּיצַד. עָנִי שֶׁהֶעֱרִיךְ אֶת הֶעָשִׁיר, נוֹתֵן עֵרֶךְ עָנִי. וְעָשִׁיר שֶׁהֶעֱרִיךְ אֶת הֶעָנִי, נוֹתֵן עֵרֶךְ עָשִׁיר: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (4:1, 17a).</b> La capacité, écrite dans la Torah (« selon les moyens de celui qui a voué », Lévitique 27:8), dépend de celui qui fait le vœu ; la somme fixée selon les années dépend de l'âge de la personne évaluée ; la distinction entre homme et femme se dit de la personne évaluée, et la différence d'âge se juge au moment du vœu. Comment ? Un pauvre qui évalue un riche donne selon les moyens d'un pauvre ; un riche qui évalue un pauvre donne selon les moyens d'un riche.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>Affordability,</b> which is written in the Torah: “According to the means of him who vowed shall the priest valuate him” (Leviticus 27:8), is determined <b>in accordance with</b> the means of the <b>one taking the vow, and</b> the sum fixed by the Torah based on <b>the years</b> of age is <b>in accordance with</b> the age of <b>the subject of the vow. And the</b> distinction based on sex that is written in the <i>halakhot</i> of <b>valuations</b> is stated <b>with regard to the one valuated, and the</b> different <b>valuation</b> based on the age of the one valuated is determined <b>at the time</b> one takes <b>the</b> vow of <b>valuation.</b> The mishna elaborates: <b>Affordability</b> is <b>in accordance with</b> the means of the <b>one taking the vow; how</b> so? <b>A destitute person who valuated a wealthy person gives</b> the <b>valuation</b> in accordance with the means <b>of a destitute person,</b> as determined by the priest. <b>And a wealthy person who valuated a destitute person gives</b> the <b>valuation</b> in accordance with the means <b>of a wealthy person,</b> the sum of which is fixed in the Torah.</p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>הֶשֵּׂג יָד, בַּנּוֹדֵר. וְהַשָּׁנִים, בַּנִּדָּר. וְהָעֲרָכִים, בַּנֶּעֱרָךְ, וְהָעֵרֶךְ, בִּזְמַן הָעֵרֶךְ. הֶשֵּׂג יָד בַּנּוֹדֵר, כֵּיצַד. עָנִי שֶׁהֶעֱרִיךְ אֶת הֶעָשִׁיר, נוֹתֵן עֵרֶךְ עָנִי. וְעָשִׁיר שֶׁהֶעֱרִיךְ אֶת הֶעָנִי, נוֹתֵן עֵרֶךְ עָשִׁיר: 
+</p></div><div class="heb-s"><p>השג יד, בנודר. והשנים, בנדר. והערכים, בנערך, והערך, בזמן הערך. השג יד בנודר, כיצד. עני שהעריך את העשיר, נותן ערך עני. ועשיר שהעריך את העני, נותן ערך עשיר: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (4:1, 17a).</b> Les moyens (hessèg yad) [se jugent] d'après celui qui fait le vœu ; les années, d'après celui qui est l'objet du vœu ; les évaluations [selon le sexe], d'après celui qui est évalué ; et l'évaluation, [selon l'âge] au moment de l'évaluation. Les moyens d'après celui qui fait le vœu : comment ? Un pauvre qui a évalué un riche donne l'évaluation d'un pauvre ; un riche qui a évalué un pauvre donne l'évaluation d'un riche.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna ouvre le chapitre 4 en posant <b>trois critères de l'évaluation</b> : la capacité financière (celle de celui qui s'engage), l'âge et le sexe (ceux de la personne évaluée), et le moment du vœu pour l'âge. Elle illustre le premier critère : l'évaluation se règle sur la fortune de celui qui s'engage et non sur celle de la personne évaluée.</p>
+  <div class="explication-bloc"><p>Le chapitre 4 (« Hessèg yad ») fixe d'après qui l'on mesure chaque élément de l'évaluation. La Torah permet au pauvre de ne payer que « selon les moyens de celui qui fait le vœu » (Lévitique 27:8) : on regarde donc la fortune de celui qui s'est engagé, non celle de la personne évaluée. Un pauvre qui a dit « l'évaluation de ce riche sur moi » paie selon ses moyens ; un riche qui a évalué un pauvre paie le montant plein.</p><p>Les autres éléments dépendent de la personne évaluée : son âge détermine la tranche du barème (un enfant qui évalue un vieillard paie l'évaluation du vieillard), et son sexe aussi (un homme qui évalue une femme paie l'évaluation d'une femme). L'âge se compte au moment du vœu, non au moment du paiement. La Guemara (17a) remarque que la michna emploie le mot « vœu » pour l'évaluation parce que le verset dit « celui qui fait le vœu ».</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Critère</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Dépend de</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Exemple</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Capacité financière</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Celui qui s'engage</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Un pauvre qui évalue un riche donne selon les moyens d'un pauvre</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Âge</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La personne évaluée</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Un jeune qui évalue un vieux donne l'évaluation d'un vieux</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Sexe</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">La personne évaluée</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Un homme qui évalue une femme donne l'évaluation d'une femme</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Élément</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">D'après qui ?</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Les moyens (pauvreté)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Celui qui fait le vœu</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'âge (tranche du barème)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Celui qui est évalué</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le sexe</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Celui qui est évalué</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le moment où l'on compte l'âge</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le moment du vœu</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (17b) demande pourquoi la michna parle de « vœu » alors qu'il s'agit d'évaluation ; elle répond que le mot « vœu » est employé dans la formule initiale (« selon les moyens de celui qui a voué ») et qu'on l'a gardé pour toute la michna. Elle déduit le principe de « selon les moyens de celui qui a voué » : la Torah rend la chose dépendante de celui qui s'engage.</p></div>
+  <div class="explication-bloc"><p>Rachi explique chaque élément : le pauvre est jugé selon ses moyens ; un enfant qui évalue un vieillard paie l'évaluation du vieillard ; un homme qui évalue une femme paie l'évaluation d'une femme ; celui qui s'évalue à dix-neuf ans et atteint vingt ans avant de payer paie l'évaluation de dix-neuf ans. Les Tossafot demandent pourquoi la michna n'a pas regroupé les éléments qui dépendent de la personne évaluée.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>L'évaluation (<i>erkhin</i>) suppose le Temple et n'est plus pratiquée telle quelle, mais le principe — l'engagement se règle sur les moyens de celui qui s'engage — guide les lois du vœu et du don. Voir <a href='guemara_Arakhin.7.html'>Arakhin 7</a> pour le minimum et le maximum. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les évaluations ne s'appliquent pas aujourd'hui. Le principe qu'une obligation se mesure parfois aux moyens de celui qui s'engage se retrouve dans les lois de la tsedaka. Voir le <a href="guemara_Arakhin.17.html">daf 17</a> et la michna <a href="michna_Mishnah_Arakhin.2.1.html">2:1</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>

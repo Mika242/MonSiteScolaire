@@ -75,6 +75,37 @@ footer a{color:var(--primaire)}
 
 @media(max-width:600px){.hi h1{font-size:1.3rem}.texte-heb{font-size:1.1rem}}
 
+.hnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hbtn{display:inline-block;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.qcm{background:#fff;color:var(--texte-primaire);border-color:#fff}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{background:#fff;border:1px solid var(--primaire);color:var(--primaire);border-radius:20px;padding:5px 14px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+.mode-btn.on{background:var(--primaire);color:#fff}
+.seg-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #eef2f7;background:#fff}
+.seg-nav a{min-width:30px;text-align:center;text-decoration:none;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:4px 6px}
+.seg-nav a:hover{background:var(--primaire-clair);color:var(--texte-primaire)}
+.seg{padding:18px;border-bottom:1px solid #eef2f7;scroll-margin-top:64px}
+.seg:last-child{border-bottom:none}
+.seg-num{display:inline-block;background:var(--primaire);color:#fff;font-weight:800;font-size:.72rem;border-radius:8px;padding:3px 10px;margin-bottom:10px;letter-spacing:.03em}
+.seg .texte-fr{margin-top:12px;padding-top:12px}
+.bil[data-mode="fr"] .seg>.texte-heb{display:none}
+.bil[data-mode="fr"] .seg>.texte-fr{margin-top:0;padding-top:0;border-top:none}
+.bil[data-mode="heb"] .seg>.texte-fr{display:none}
+.bil .heb-s{display:none}
+.bil.sans-nikud .heb-n{display:none}
+.bil.sans-nikud .heb-s{display:block}
+.rcom{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;background:var(--surface2);overflow:hidden}
+.rcom>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.84rem;color:var(--secondaire);list-style:none;display:flex;justify-content:space-between;gap:8px}
+.rcom>summary::-webkit-details-marker{display:none}
+.rcom>summary::after{content:"▾";color:var(--ink2)}
+.rcom[open]>summary::after{content:"▴"}
+.rcom[open]>summary{border-bottom:1px solid #e2e8f0}
+.rnote{padding:10px 14px;border-bottom:1px dashed #e2e8f0;background:#fff;font-family:'Frank Ruhl Libre','Times New Roman',serif;direction:rtl;text-align:right;font-size:1.02rem;line-height:1.8}
+.rnote:last-child{border-bottom:none}
+.page-a-b{padding:8px 18px;background:var(--secondaire-clair);color:var(--secondaire);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+@media(max-width:600px){.seg{padding:14px}}
+
 .ad-banner{display:block;max-width:900px;margin:18px auto 0;padding:0 16px;text-decoration:none}
 .ad-banner-inner{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow-card);transition:transform .15s}
 .ad-banner:hover .ad-banner-inner{transform:translateY(-2px)}
@@ -105,6 +136,16 @@ function toggleLangue(blocId, langueAffichee){
   else if(langueAffichee==='fr'){ fr.classList.remove('masque'); }
   else if(langueAffichee==='src' && src){ src.classList.remove('masque'); }
 }
+
+function setMode(m,btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  b.setAttribute('data-mode',m);
+  document.querySelectorAll('.mode-btn[data-m]').forEach(function(x){x.classList.toggle('on',x===btn)});
+}
+function toggleNikud(btn){
+  var b=document.getElementById('daf-bil'); if(!b) return;
+  btn.classList.toggle('on',b.classList.toggle('sans-nikud'));
+}
 window.onload=()=>showTab('t1');
 
 </script>
@@ -119,6 +160,7 @@ window.onload=()=>showTab('t1');
     <div class="hbdg">Arakhin · Michna</div>
     <h1>Mishna 2 · Daf 17b</h1>
     <p>Chapitre 4, Michna 2</p>
+    <div class="hnav"><a class="hbtn qcm" href="qcm_michna_Mishnah_Arakhin.4.2.html">📝 Faire le QCM</a><a class="hbtn" href="index.html">☰ Tous les dapim</a><a class="hbtn" href="guemara_Arakhin.17.html">Guemara du daf 17 →</a></div>
   </div>
 </header>
 
@@ -141,50 +183,44 @@ fetch('../pub.html').then(r => r.ok ? r.text() : '').then(html => {
 <main>
 
 <div class="sec active" id="s-t1">
-  <div class="bloc-texte">
-  <div class="bloc-hd">
-    <span>📜 Texte original</span>
-    <span>
-      <button class="toggle-btn" onclick="toggleLangue('txt','heb')">עברית</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','fr')">Français</button>
-      <button class="toggle-btn" onclick="toggleLangue('txt','src')">English</button>
-    </span>
-  </div>
-  <div class="bloc-corps">
-    <div class="texte-heb" id="txt-heb">
-      <p>אֲבָל בַּקָּרְבָּנוֹת אֵינוֹ כֵן. הֲרֵי שֶׁאָמַר, קָרְבָּנוֹ שֶׁל מְצֹרָע זֶה עָלָי. אִם הָיָה מְצֹרָע עָנִי, מֵבִיא קָרְבַּן עָנִי. עָשִׁיר, מֵבִיא קָרְבַּן עָשִׁיר. רַבִּי אוֹמֵר, אוֹמֵר אֲנִי אַף בָּעֲרָכִין כֵּן. וְכִי מִפְּנֵי מָה עָנִי שֶׁהֶעֱרִיךְ אֶת הֶעָשִׁיר נוֹתֵן עֵרֶךְ עָנִי, שֶׁאֵין הֶעָשִׁיר חַיָּב כְּלוּם. אֲבָל הֶעָשִׁיר שֶׁאָמַר עֶרְכִּי עָלָי, וְשָׁמַע הֶעָנִי וְאָמַר, מַה שֶּׁאָמַר זֶה עָלָי, נוֹתֵן עֵרֶךְ עָשִׁיר. הָיָה עָנִי וְהֶעֱשִׁיר אוֹ עָשִׁיר וְהֶעֱנִי, נוֹתֵן עֵרֶךְ עָשִׁיר. רַבִּי יְהוּדָה אוֹמֵר, אֲפִלּוּ עָנִי וְהֶעֱשִׁיר וְחָזַר וְהֶעֱנִי, נוֹתֵן עֵרֶךְ עָשִׁיר: 
-</p>
-    </div>
-    <div class="texte-fr masque" id="txt-fr">
-      <p><b>MICHNA (4:2, 17b).</b> Pour les offrandes, il n'en va pas ainsi : celui qui dit « à moi l'offrande de ce lépreux » apporte celle d'un lépreux pauvre si le lépreux est pauvre, et celle d'un riche si le lépreux est riche. Rabbi Yehouda HaNassi dit : je dis que même pour les évaluations il en est ainsi ; si un riche dit « à moi mon évaluation » et qu'un pauvre l'entend et dit « à moi ce qu'il a dit », le pauvre donne l'évaluation d'un riche. Si, au moment du vœu, il était pauvre et devient riche, ou riche et devient pauvre, il donne selon les moyens d'un riche.</p>
-      
-    </div>
-    <div class="texte-fr masque" id="txt-src">
-      <p><b>But with regard to offerings that is not so, as</b> one <b>who</b> took a vow and <b>said:</b> It is incumbent <b>upon me</b> to provide <b>the offering of this leper,</b> to a leper who requires it for his purification; if the one undergoing purification <b>was a destitute leper,</b> the one who took the vow <b>brings the offering of a destitute</b> leper, which is one male sheep, a tenth of an ephah of fine flour, and two doves or two pigeons (see Leviticus 14:21–22). If the one undergoing purification <b>was a wealthy</b> leper, the one who took the vow <b>brings the offering of a wealthy</b> leper, which is two male sheep, a ewe, and three-tenths of a ephah of fine flour (see Leviticus 14:10). <b>Rabbi</b> Yehuda HaNasi <b>says: I say: Even with regard to valuations</b> it is <b>so.</b> He explains: <b>For what</b> reason <b>does a destitute person who valuated a wealthy person give</b> the <b>valuation</b> in accordance with the means <b>of a destitute person?</b> It is due to the fact <b>that the wealthy person is not obligated</b> to pay <b>anything,</b> as the debt was generated by the destitute person who vowed to donate the valuation of a wealthy individual. <b>But</b> in a case similar to that of the offerings of a leper, in the case of <b>a wealthy person who said:</b> It is incumbent <b>upon me</b> to donate <b>my valuation, and a destitute person heard</b> him <b>and said:</b> It is incumbent <b>upon me</b> to donate <b>that which he said,</b> the destitute person <b>gives the valuation of a wealthy person.</b> If when one took a vow of valuation <b>he was destitute and he became wealthy,</b> or if <b>he was wealthy and became destitute, he gives the valuation</b> in accordance with the means of <b>a wealthy person. Rabbi Yehuda says:</b> This is the <i>halakha</i> not only in a case where one was wealthy either at the time he took the vow or at the time of payment; even if when one took a vow of valuation <b>he was destitute and he became wealthy and again became destitute, he gives</b> the <b>valuation</b> in accordance with the means of <b>a wealthy person.</b></p>
+  <div class="bloc-texte bil" id="daf-bil" data-mode="bi">
+  <div class="bloc-hd"><span>📜 Texte et traduction</span>
+    <span class="modes">
+      <button class="mode-btn on" data-m="bi" onclick="setMode('bi',this)">Hébreu + français</button>
+      <button class="mode-btn" data-m="fr" onclick="setMode('fr',this)">Français</button>
+      <button class="mode-btn" data-m="heb" onclick="setMode('heb',this)">עברית</button>
+      <button class="mode-btn" onclick="toggleNikud(this)">Sans voyelles</button>
+    </span></div>
+  <div class="seg-nav"><a href="#seg-1">1</a></div>
+  <div class="seg" id="seg-1">
+      <span class="seg-num">1</span>
+      <div class="texte-heb"><div class="heb-n"><p>אֲבָל בַּקָּרְבָּנוֹת אֵינוֹ כֵן. הֲרֵי שֶׁאָמַר, קָרְבָּנוֹ שֶׁל מְצֹרָע זֶה עָלָי. אִם הָיָה מְצֹרָע עָנִי, מֵבִיא קָרְבַּן עָנִי. עָשִׁיר, מֵבִיא קָרְבַּן עָשִׁיר. רַבִּי אוֹמֵר, אוֹמֵר אֲנִי אַף בָּעֲרָכִין כֵּן. וְכִי מִפְּנֵי מָה עָנִי שֶׁהֶעֱרִיךְ אֶת הֶעָשִׁיר נוֹתֵן עֵרֶךְ עָנִי, שֶׁאֵין הֶעָשִׁיר חַיָּב כְּלוּם. אֲבָל הֶעָשִׁיר שֶׁאָמַר עֶרְכִּי עָלָי, וְשָׁמַע הֶעָנִי וְאָמַר, מַה שֶּׁאָמַר זֶה עָלָי, נוֹתֵן עֵרֶךְ עָשִׁיר. הָיָה עָנִי וְהֶעֱשִׁיר אוֹ עָשִׁיר וְהֶעֱנִי, נוֹתֵן עֵרֶךְ עָשִׁיר. רַבִּי יְהוּדָה אוֹמֵר, אֲפִלּוּ עָנִי וְהֶעֱשִׁיר וְחָזַר וְהֶעֱנִי, נוֹתֵן עֵרֶךְ עָשִׁיר: 
+</p></div><div class="heb-s"><p>אבל בקרבנות אינו כן. הרי שאמר, קרבנו של מצרע זה עלי. אם היה מצרע עני, מביא קרבן עני. עשיר, מביא קרבן עשיר. רבי אומר, אומר אני אף בערכין כן. וכי מפני מה עני שהעריך את העשיר נותן ערך עני, שאין העשיר חיב כלום. אבל העשיר שאמר ערכי עלי, ושמע העני ואמר, מה שאמר זה עלי, נותן ערך עשיר. היה עני והעשיר או עשיר והעני, נותן ערך עשיר. רבי יהודה אומר, אפלו עני והעשיר וחזר והעני, נותן ערך עשיר: 
+</p></div></div>
+      <div class="texte-fr"><p><b>MICHNA (4:2, 17b).</b> Mais pour les sacrifices il n'en est pas ainsi : celui qui dit « le sacrifice de ce lépreux sur moi », si le lépreux était pauvre, il apporte le sacrifice d'un pauvre ; s'il était riche, il apporte le sacrifice d'un riche. Rabbi dit : je dis qu'il en est de même pour les évaluations : pourquoi le pauvre qui a évalué un riche donne-t-il l'évaluation d'un pauvre ? Parce que le riche n'est redevable de rien. Mais si le riche a dit « mon évaluation sur moi » et qu'un pauvre l'a entendu et a dit « ce qu'il a dit, sur moi », il donne l'évaluation d'un riche.</p></div>
       
     </div>
   </div>
-</div>
 </div>
 
 <div class="sec" id="s-t2">
-  <div class="explication-bloc"><p>Cette michna oppose l'évaluation à l'<b>offrande du lépreux</b>, qui se règle sur l'état de la personne qui se purifie. Rabbi Yehouda HaNassi la rapproche de l'évaluation dans un cas particulier. Elle fixe aussi la règle des <b>moyens changeants</b> : celui qui était pauvre puis devient riche (ou l'inverse) donne selon les moyens d'un riche.</p>
+  <div class="explication-bloc"><p>Pour le <b>sacrifice du lépreux</b> guéri, la Torah prévoit une offrande de riche (trois agneaux) et une offrande de pauvre (un agneau et deux oiseaux). Celui qui s'engage à apporter le sacrifice d'un autre lépreux suit la situation de ce lépreux : il prend en charge une obligation qui existe déjà chez lui, et non une obligation qu'il crée.</p><p>Rabbi explique que la différence avec l'évaluation ne tient pas à la nature des deux lois, mais à la situation : dans l'évaluation, le riche évalué ne doit rien, l'obligation naît du pauvre qui fait le vœu, d'où ses moyens comptent ; mais si le riche s'est lui-même obligé (« mon évaluation sur moi ») et que le pauvre reprend « ce qu'il a dit sur moi », le pauvre prend en charge une dette de riche et paie le montant plein. La Guemara (17b) précise comment combiner les moyens du lépreux et de celui qui fait le vœu.</p>
 <table style="width:100%; border-collapse:collapse; margin:12px 0;">
-<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Règle</th></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Offrande d'un lépreux pauvre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Offrande du pauvre</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Offrande d'un lépreux riche</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Offrande du riche</td></tr>
-<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Pauvre devenu riche (ou l'inverse)</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Évaluation d'un riche</td></tr>
+<tr><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Cas</th><th style="background:var(--surface2, #eef3f9); padding:8px; border:1px solid var(--border,#e2e8f0);">Ce qu'on apporte ou paie</th></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">« Le sacrifice de ce lépreux sur moi », lépreux pauvre</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le sacrifice d'un pauvre</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Même vœu, lépreux riche</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Le sacrifice d'un riche</td></tr>
+<tr><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">Rabbi : un pauvre reprend « ce que le riche a dit (son évaluation) sur moi »</td><td style="padding:8px; border:1px solid var(--border,#e2e8f0);">L'évaluation d'un riche</td></tr>
 </table></div>
 </div>
 
 <div class="sec" id="s-t3">
-  <div class="explication-bloc"><p>La Guemara (17b) cherche à expliquer le cas du lépreux : si un riche s'engage pour un lépreux pauvre, que donne-t-il ? Rabbi Yitz'hak : la michna parle d'un pauvre qui s'engage pour un lépreux pauvre ; Rav Adda bar Ahava : « et ses moyens ne suffisent pas » inclut celui qui s'engage. Elle compare Rabbi Yehouda, pour qui le statut de pauvre exige de l'être du début à la fin, avec les avis de Rabbi Chimon, Rabbi Yehouda et Rabbi Eliézer ben Yaakov sur l'offrande qui détermine le statut du lépreux (le sacrifice pour la faute, le sacrifice de culpabilité ou les oiseaux).</p></div>
+  <div class="explication-bloc"><p>La Guemara (17b) explique, selon Rabbi Its'hak, que la michna parle d'un vœu fait par un pauvre pour un lépreux pauvre (« ses moyens ne suffisent pas » inclut celui qui fait le vœu), et qu'un pauvre qui s'engage pour un lépreux riche apporte le sacrifice d'un riche (« s'il est pauvre » : le lépreux lui-même). Rachi explique que Rabbi applique aux évaluations le même raisonnement, lorsque l'obligation existait déjà chez le riche.</p></div>
 </div>
 
 <div class="sec" id="s-t4">
   <div class="halakha-bloc">
     <div class="halakha-titre">⚖️ Loi pratique</div>
-    <p>L'offrande du lépreux n'est plus apportée aujourd'hui. La règle selon laquelle le sacrifice du pauvre convient à celui qui est pauvre est un principe d'équité envers ceux qui manquent de moyens. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
+    <p>Les sacrifices et les évaluations ne s'appliquent pas aujourd'hui. On retient la distinction entre celui qui crée une obligation et celui qui prend en charge l'obligation d'un autre. Voir le <a href="guemara_Arakhin.17.html">daf 17</a>. Pour toute situation concrète, il faut consulter un rabbin compétent.</p>
     
   </div>
 </div>
