@@ -45,6 +45,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--violet);box-shadow:0 
 .msg{max-width:900px;margin:0 auto;padding:0 14px;color:var(--ink2);font-size:.85rem;text-align:center}
 #etat{font-weight:700;color:var(--brand-dark)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 3px}.fr span:first-child{border-bottom:1.5px solid var(--ink);padding:0 4px}.fr span:last-child{padding:0 4px}
+.aide{background:#FFF8E6;border-left:4px solid #F5A623;padding:10px 14px;border-radius:8px;margin-top:12px;font-size:.9rem}.aide ul{margin-top:6px}.sym{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sym button{font:inherit;font-weight:700;min-width:38px;padding:5px 9px;border:1.5px solid var(--border);border-radius:8px;background:#fff;color:var(--violet);cursor:pointer}.sym button:hover{border-color:var(--violet);background:var(--violet-l)}
 </style>
 </head>
 <body>
@@ -62,7 +63,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--violet);box-shadow:0 
 <main>
  <div class="card">
   <h2>Consignes</h2>
-  <p>Durée conseillée : 50 minutes · Barème : 20 points · Calculatrice autorisée. Rédige des phrases complètes, justifie chaque réponse, détaille tes étapes de calcul et vérifie tes solutions. Ta copie est enregistrée automatiquement sur cet appareil. Quand tu as fini, clique sur « Envoyer ma copie au coach » : ton mail s'ouvre avec toutes tes réponses, il ne reste qu'à l'envoyer. Tu recevras ta note, des commentaires et la rédaction attendue.</p>
+  <p>Durée conseillée : 50 minutes · Barème : 20 points · Calculatrice autorisée. Rédige des phrases complètes, justifie chaque réponse, détaille tes étapes de calcul et vérifie tes solutions. Ta copie est enregistrée automatiquement sur cet appareil. Quand tu as fini, clique sur « Envoyer ma copie au coach » : ton mail s'ouvre avec toutes tes réponses, il ne reste qu'à l'envoyer. Tu recevras ta note, des commentaires et la rédaction attendue.</p><div id='aide-saisie' class='aide'><b>Comment écrire tes réponses</b> — les zones de réponse acceptent seulement du texte simple (pas de tableau, pas de fraction ni d'exposant mis en forme).<ul><li><b>Puissances</b> : x^2 ou x² ; <b>fractions</b> : (2x + 1)/3 avec des parenthèses.</li><li><b>Inégalités</b> : <= et >= (ou les boutons ≤ ≥) ; <b>multiplication</b> : × ou *.</li><li><b>Tableau</b> : écris une ligne par colonne ou par ligne du tableau.</li><li>Tu peux aussi utiliser les boutons sous chaque zone (² ≤ ≥ ≠ × ÷ √ ∞) : ils écrivent le symbole à l'endroit du curseur.</li></ul></div>
   <h2 style="margin-top:12px">Ce qui est évalué</h2>
   <ul><li>Résoudre des équations du premier degré (parenthèses, fractions)</li><li>Résoudre des équations produit, avec ou sans identité remarquable</li><li>Résoudre des inéquations et écrire la solution sous forme d'intervalle</li><li>Mettre un problème en équation ou en inéquation, résoudre et conclure</li></ul>
  </div>
@@ -108,6 +109,15 @@ async function envoyer(){
   telecharger();
   alert("Ta copie est trop longue pour s'écrire seule dans le mail : elle est copiée dans le presse-papiers et téléchargée en .txt. Colle-la (Ctrl+V) dans le mail qui s'ouvre, ou joins le fichier, puis envoie.");}
  window.location.href="mailto:contact@toncoachscolaire.fr?subject="+sujet+"&body="+corps;}
+
+(function(){const S=["²","≤","≥","≠","×","÷","√","∞"];
+ document.querySelectorAll('textarea').forEach(t=>{const d=document.createElement('div');d.className='sym';
+  S.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.title='Insérer '+s;
+   b.addEventListener('mousedown',e=>e.preventDefault());
+   b.addEventListener('click',()=>{const a=t.selectionStart??t.value.length,z=t.selectionEnd??a;
+    t.value=t.value.slice(0,a)+s+t.value.slice(z);t.focus();t.selectionStart=t.selectionEnd=a+s.length;
+    t.dispatchEvent(new Event('input',{bubbles:true}));});d.appendChild(b);});
+  t.insertAdjacentElement('afterend',d);});})();
 </script>
 </body>
 </html>
